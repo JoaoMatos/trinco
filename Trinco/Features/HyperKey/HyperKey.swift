@@ -14,7 +14,7 @@ final class HyperKey {
     private(set) var status = Status.off
 
     var isEnabled: Bool {
-        didSet { save(isEnabled, "hyperKey.enabled"); refresh(); updateShortcuts() }
+        didSet { save(isEnabled, "hyperKey.enabled"); refresh(); configure() }
     }
     var tapAction: TapAction {
         didSet { save(tapAction.rawValue, "hyperKey.tapAction"); configure() }
@@ -28,7 +28,7 @@ final class HyperKey {
     private(set) var refusedKeys: Set<Int64> = []
     /// Set while choosing a key, so that pressing one that is in use does not open anything.
     @ObservationIgnored var pausesShortcuts = false {
-        didSet { if pausesShortcuts != oldValue { updateShortcuts() } }
+        didSet { if pausesShortcuts != oldValue { configure() } }
     }
 
     @ObservationIgnored private lazy var globalShortcuts = GlobalShortcuts { [shortcuts] in shortcuts.run(key: $0) }
@@ -40,9 +40,9 @@ final class HyperKey {
     init(defaults: UserDefaults = .standard) {
         isEnabled = defaults.object(forKey: "hyperKey.enabled") as? Bool ?? true
         includesShift = defaults.object(forKey: "hyperKey.includesShift") as? Bool ?? true
-        tapAction = defaults.string(forKey: "hyperKey.tapAction").flatMap(TapAction.init) ?? .escape
+        tapAction = defaults.string(forKey: "hyperKey.tapAction").flatMap(TapAction.init) ?? .nothing
         shortcuts = ShortcutStore(defaults: defaults)
-        shortcuts.onChange = { [weak self] in self?.updateShortcuts() }
+        shortcuts.onChange = { [weak self] in self?.configure() }
     }
 
     func start() {
@@ -62,7 +62,7 @@ final class HyperKey {
         keyboards.onConnect = { [weak self] in self?.reapply() }
         keyboards.start()
         refresh()
-        updateShortcuts()
+        configure()
     }
 
     /// Gives Caps Lock back. Called when quitting.
@@ -100,7 +100,10 @@ final class HyperKey {
     }
 
     private func turnOn() {
-        guard let tap = KeyboardTap.start(includesShift: includesShift, tapAction: tapAction) else {
+        guard let tap = KeyboardTap.start(
+            includesShift: includesShift, tapAction: tapAction, shortcutKeys: activeKeys,
+            onShortcut: { [weak shortcuts] in shortcuts?.run(key: $0) }
+        ) else {
             setStatus(.failed)
             return
         }
@@ -135,13 +138,12 @@ final class HyperKey {
     }
 
     private func configure() {
-        tap?.configure(includesShift: includesShift, tapAction: tapAction)
-        updateShortcuts()
+        tap?.configure(includesShift: includesShift, tapAction: tapAction, shortcutKeys: activeKeys)
+        refusedKeys = globalShortcuts.update(keys: activeKeys, includesShift: includesShift)
     }
 
-    private func updateShortcuts() {
-        let keys = isEnabled && !pausesShortcuts ? shortcuts.keys : []
-        refusedKeys = globalShortcuts.update(keys: keys, includesShift: includesShift)
+    private var activeKeys: Set<Int64> {
+        isEnabled && !pausesShortcuts ? shortcuts.keys : []
     }
 
     private func setStatus(_ new: Status) {

@@ -2,7 +2,7 @@
 
 A small macOS menu bar app that does a few things well. *Trinco* is Portuguese for a door latch.
 
-- **Hyper Key**: hold Caps Lock for ⌃⌥⇧⌘, tap it for Escape.
+- **Hyper Key**: hold Caps Lock for ⌃⌥⇧⌘. Tapping it can send Escape, switch Caps Lock, or do nothing.
 - **Shortcuts**: hold Caps Lock and press a key to open an app, a file or a folder.
 - **Keep Awake**: stop the Mac from sleeping when idle, for a set time or until you turn it off. Also available as a Spotlight action.
 
@@ -36,6 +36,7 @@ permission used by apps that control the whole Mac. Trinco uses it only for the 
 
 - Shortcuts are ordinary macOS global shortcuts for ⌃⌥⇧⌘ and a key, so they also work over Screen Sharing.
   Caps Lock itself does not: it is remapped only on keyboards connected to the Mac that runs Trinco.
+- If you hear the alert sound, no app uses that Caps Lock combination. That is macOS, not Trinco.
 - Hyper Key does not work in password fields. macOS hides the keyboard from other apps there.
 - Turn off the Hyper Key in Raycast, Karabiner or similar apps first. Only one can own Caps Lock.
   Trinco checks every few seconds that each keyboard still has its mapping, and restores it if another app cleared it.

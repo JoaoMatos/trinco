@@ -2,8 +2,9 @@ import Carbon.HIToolbox
 
 /// Registers Hyper plus a key with macOS, which calls back only for those exact combinations.
 ///
-/// Because macOS does the matching, shortcuts also work when the keys do not come from this Mac's own
-/// keyboard, for example over Screen Sharing or from a keyboard with its own Hyper key.
+/// This covers keys that do not come from this Mac's own keyboard, for example over Screen Sharing or
+/// from a keyboard with its own Hyper key. For Caps Lock on a connected keyboard, `KeyboardTap` runs the
+/// shortcut first and swallows the key, so the app in front never sees it and never plays the alert sound.
 @MainActor
 final class GlobalShortcuts {
     private static let signature: OSType = 0x54524E43 // "TRNC"
