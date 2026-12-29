@@ -89,12 +89,17 @@ final class HyperKey {
             setStatus(.needsPermission)
             return
         }
+        if let tap, !tap.keepRunning() {
+            log.error("tap would not turn back on, starting a new one")
+            turnOff()
+        }
         if let tap {
+            globalShortcuts.endForgottenHold()
             // Password fields hide key-ups from us, so Hyper could stay "held" after one. Reset once, when
             // the field is left. Some apps keep this on for hours, and resetting all that time would drop
             // a Hyper key that really is held.
             let isSecure = IsSecureEventInputEnabled()
-            if wasSecure != isSecure { log.notice("secure input \(isSecure ? "on" : "off", privacy: .public)") }
+            if wasSecure != isSecure { log.notice("secure input \(isSecure ? "on, by \(Self.secureInputApp)" : "off", privacy: .public)") }
             if wasSecure && !isSecure { tap.reset(reason: "secure input ended") }
             wasSecure = isSecure
             // Looking at every keyboard costs a few milliseconds, so not on every tick.
@@ -108,7 +113,9 @@ final class HyperKey {
     private func turnOn() {
         guard let tap = KeyboardTap.start(
             includesShift: includesShift, tapAction: tapAction, shortcutKeys: activeKeys,
-            onShortcut: { [weak shortcuts] in shortcuts?.run(key: $0) }
+            onShortcut: { [weak shortcuts] in shortcuts?.run(key: $0) },
+            // The hotkeys miss the release if secure input ends while Caps Lock is down.
+            onHyperUp: { [weak self] in self?.globalShortcuts.endHold() }
         ) else {
             setStatus(.failed)
             return
@@ -116,6 +123,7 @@ final class HyperKey {
         self.tap = tap
         CapsLock.turnOff()
         remap()
+        globalShortcuts.listenForHyper(true)
     }
 
     /// Makes sure every keyboard has the mapping, and shows it when one does not.
@@ -135,6 +143,7 @@ final class HyperKey {
 
     private func turnOff() {
         guard let tap else { return }
+        globalShortcuts.listenForHyper(false)
         KeyRemapper.remove()
         tap.stop()
         self.tap = nil
@@ -153,6 +162,12 @@ final class HyperKey {
 
     private var activeKeys: Set<Int64> {
         isEnabled && !pausesShortcuts ? shortcuts.keys : []
+    }
+
+    private static var secureInputApp: String {
+        let session = CGSessionCopyCurrentDictionary() as? [String: Any]
+        guard let pid = session?["kCGSSessionSecureInputPID"] as? Int32 else { return "unknown" }
+        return NSRunningApplication(processIdentifier: pid)?.localizedName ?? "process \(pid)"
     }
 
     private func setStatus(_ new: Status) {

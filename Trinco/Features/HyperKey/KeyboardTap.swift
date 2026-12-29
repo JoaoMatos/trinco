@@ -16,13 +16,15 @@ final class KeyboardTap: @unchecked Sendable {
     private var tapAction: TapAction
 
     private let onShortcut: @MainActor @Sendable (Int64) -> Void
+    private let onHyperUp: @MainActor @Sendable () -> Void
     private let port: CFMachPort
     private let runLoop: CFRunLoop
 
     /// Returns nil when macOS refuses, normally because the permission is missing.
     static func start(
         includesShift: Bool, tapAction: TapAction, shortcutKeys: Set<Int64>,
-        onShortcut: @escaping @MainActor @Sendable (Int64) -> Void
+        onShortcut: @escaping @MainActor @Sendable (Int64) -> Void,
+        onHyperUp: @escaping @MainActor @Sendable () -> Void
     ) -> KeyboardTap? {
         let events: [CGEventType] = [.keyDown, .keyUp, .flagsChanged]
         let mask = events.reduce(CGEventMask(0)) { $0 | (1 << $1.rawValue) }
@@ -57,7 +59,9 @@ final class KeyboardTap: @unchecked Sendable {
         thread.qualityOfService = .userInteractive
         thread.start()
         ready.wait()
-        let tap = KeyboardTap(port: port, runLoop: loop!, tapAction: tapAction, onShortcut: onShortcut)
+        let tap = KeyboardTap(
+            port: port, runLoop: loop!, tapAction: tapAction, onShortcut: onShortcut, onHyperUp: onHyperUp
+        )
         tap.configure(includesShift: includesShift, tapAction: tapAction, shortcutKeys: shortcutKeys)
         box.tap = tap
         go.signal()
@@ -66,13 +70,15 @@ final class KeyboardTap: @unchecked Sendable {
 
     private init(
         port: CFMachPort, runLoop: CFRunLoop, tapAction: TapAction,
-        onShortcut: @escaping @MainActor @Sendable (Int64) -> Void
+        onShortcut: @escaping @MainActor @Sendable (Int64) -> Void,
+        onHyperUp: @escaping @MainActor @Sendable () -> Void
     ) {
         self.port = port
         self.runLoop = runLoop
         self.handler = HyperKeyEventHandler()
         self.tapAction = tapAction
         self.onShortcut = onShortcut
+        self.onHyperUp = onHyperUp
     }
 
     func configure(includesShift: Bool, tapAction: TapAction, shortcutKeys: Set<Int64>) {
@@ -87,6 +93,14 @@ final class KeyboardTap: @unchecked Sendable {
     func reset(reason: StaticString) {
         lock.withLock { handler.reset() }
         log.notice("held keys forgotten: \(reason, privacy: .public)")
+    }
+
+    /// macOS can turn a tap off without telling it. Returns false when it stays off.
+    func keepRunning() -> Bool {
+        if CGEvent.tapIsEnabled(tap: port) { return true }
+        reset(reason: "tap was off")
+        CGEvent.tapEnable(tap: port, enable: true)
+        return CGEvent.tapIsEnabled(tap: port)
     }
 
     func stop() {
@@ -110,6 +124,7 @@ final class KeyboardTap: @unchecked Sendable {
         if event.getIntegerValueField(.keyboardEventKeycode) == HyperKeyEventHandler.hyperKeyCode,
            event.getIntegerValueField(.keyboardEventAutorepeat) == 0 {
             log.notice("Caps Lock \(type == .keyDown ? "down" : "up", privacy: .public)")
+            if type == .keyUp { DispatchQueue.main.async { [onHyperUp] in onHyperUp() } }
         }
         switch result {
         case .deliver:
