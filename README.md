@@ -20,7 +20,8 @@ scripts/setup-signing.sh   # once: a signing certificate that stays on your Mac
 scripts/build.sh           # creates build/Trinco.app
 ```
 
-Move `Trinco.app` to Applications, open it, and choose **Give Permission…** in its menu.
+Move `Trinco.app` to Applications, open it, and choose **Give Permission…** in the window that appears.
+To see that window again, choose **Settings…** in the menu or open Trinco a second time.
 
 The first script is optional. Without it, macOS treats every build as a new app and you have to give the permission again.
 
@@ -46,10 +47,12 @@ permission used by apps that control the whole Mac. Trinco uses it only for the 
 
 ## Adding a feature
 
-Each feature is a folder in `Trinco/Features` with its own model and a `FeatureSection` view.
-Add the view to `MenuView.swift`, options that people set once to `SettingsView.swift`,
-and any Spotlight actions to `TrincoShortcuts.swift`.
+Each feature is a folder in `Trinco/Features` with its own model and two small views: menu items for
+`MenuView.swift` and, if it needs them, options for `SettingsView.swift`. Spotlight actions go in `TrincoShortcuts.swift`.
 Features must not use the keyboard code in `HyperKey`, and ask for a permission only when turned on.
+
+The interface follows Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar#Menu-bar-extras):
+a real menu rather than a custom panel, a standard settings window, and only system controls, fonts and colours.
 
 Interface text is in English in the code and translated in `Localizable.xcstrings`.
 

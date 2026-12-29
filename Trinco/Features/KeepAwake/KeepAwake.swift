@@ -26,11 +26,9 @@ final class KeepAwake {
         get { if case .on = status { true } else { false } }
         set { if newValue { start() } else { stop() } }
     }
-    var duration: KeepAwakeDuration {
-        didSet {
-            UserDefaults.standard.set(duration.rawValue, forKey: "keepAwake.duration")
-            if isOn { start() }
-        }
+    /// The last one chosen, used again by the next `start()`.
+    private(set) var duration: KeepAwakeDuration {
+        didSet { UserDefaults.standard.set(duration.rawValue, forKey: "keepAwake.duration") }
     }
     var keepsDisplayOn: Bool {
         didSet {
@@ -47,6 +45,11 @@ final class KeepAwake {
         let defaults = UserDefaults.standard
         duration = (defaults.object(forKey: "keepAwake.duration") as? Int).flatMap(KeepAwakeDuration.init) ?? .unlimited
         keepsDisplayOn = defaults.object(forKey: "keepAwake.display") as? Bool ?? true
+    }
+
+    func start(for newDuration: KeepAwakeDuration) {
+        duration = newDuration
+        start()
     }
 
     func start() {

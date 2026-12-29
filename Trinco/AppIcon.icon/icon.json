@@ -1,11 +1,13 @@
 {
-  "fill" : { "automatic-gradient" : "display-p3:0.93000,0.55000,0.16000,1.00000" },
+  "fill" : { "linear-gradient" : [ "display-p3:0.27000,0.30000,0.35000,1.00000", "display-p3:0.12000,0.14000,0.17000,1.00000" ] },
   "groups" : [
     {
-      "layers" : [
-        { "image-name" : "arrow.svg", "name" : "arrow" },
-        { "image-name" : "latch.svg", "name" : "latch" }
-      ],
+      "layers" : [ { "image-name" : "brackets.svg", "name" : "brackets" } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "translucency" : { "enabled" : true, "value" : 0.5 }
+    },
+    {
+      "layers" : [ { "image-name" : "bolt.svg", "name" : "bolt" } ],
       "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
       "translucency" : { "enabled" : false, "value" : 0.5 }
     }

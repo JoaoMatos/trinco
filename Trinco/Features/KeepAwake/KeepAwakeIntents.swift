@@ -24,8 +24,7 @@ struct KeepAwakeIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        KeepAwake.shared.duration = duration
-        KeepAwake.shared.start()
+        KeepAwake.shared.start(for: duration)
         guard KeepAwake.shared.isOn else { throw KeepAwakeError.refused }
         return .result()
     }

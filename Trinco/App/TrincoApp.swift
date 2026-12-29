@@ -6,20 +6,17 @@ struct TrincoApp: App {
 
     var body: some Scene {
         MenuBarExtra("Trinco", systemImage: delegate.symbol) {
-            MenuView(hyperKey: delegate.hyperKey, keepAwake: .shared)
+            MenuView(hyperKey: delegate.hyperKey, keepAwake: .shared, showSettings: delegate.settings.show)
         }
-        .menuBarExtraStyle(.window)
-
-        Settings {
-            SettingsView(hyperKey: delegate.hyperKey, keepAwake: .shared)
-        }
-        .windowResizability(.contentSize)
     }
 }
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let hyperKey = HyperKey()
+    private(set) lazy var settings = SettingsWindow { [hyperKey] in
+        SettingsView(hyperKey: hyperKey, keepAwake: .shared)
+    }
     private var signals: [DispatchSourceSignal] = []
 
     var symbol: String {
@@ -41,6 +38,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return source
         }
         hyperKey.start()
+        // Without this, a first launch would show nothing but a small icon.
+        if hyperKey.status == .needsPermission { settings.show() }
+    }
+
+    /// Opening Trinco again is the way in when its menu bar icon is hidden.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        settings.show()
+        return false
     }
 
     func applicationWillTerminate(_ notification: Notification) {

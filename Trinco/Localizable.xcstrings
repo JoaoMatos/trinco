@@ -12,7 +12,77 @@
         }
       }
     },
-    "Tapped alone": {
+    "Needs permission": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precisa de permissão"
+          }
+        }
+      }
+    },
+    "Not working": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não está a funcionar"
+          }
+        }
+      }
+    },
+    "Hold Caps Lock with another key for %@.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantém Caps Lock premido com outra tecla para usar %@."
+          }
+        }
+      }
+    },
+    "Permission needed": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissão necessária"
+          }
+        }
+      }
+    },
+    "Give Permission…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar permissão…"
+          }
+        }
+      }
+    },
+    "Allow Trinco in Privacy & Security › %@. It never records or sends what you type.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriza o Trinco em Privacidade e segurança › %@ (nome em inglês). Nunca grava nem envia o que escreves."
+          }
+        }
+      }
+    },
+    "macOS refused access to the keyboard. Quit Trinco and open it again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS recusou o acesso ao teclado. Sai do Trinco e volta a abri-lo."
+          }
+        }
+      }
+    },
+    "When tapped alone": {
       "localizations": {
         "pt-PT": {
           "stringUnit": {
@@ -42,12 +112,12 @@
         }
       }
     },
-    "Nothing": {
+    "Do nothing": {
       "localizations": {
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nada"
+            "value": "Não fazer nada"
           }
         }
       }
@@ -62,72 +132,32 @@
         }
       }
     },
-    "Caps Lock → %@": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Caps Lock → %@"
-          }
-        }
-      }
-    },
-    "macOS refused access to the keyboard. Quit Trinco and open it again.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O macOS recusou o acesso ao teclado. Sai do Trinco e volta a abri-lo."
-          }
-        }
-      }
-    },
-    "Give Permission…": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dar permissão…"
-          }
-        }
-      }
-    },
-    "Open at login": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir no arranque"
-          }
-        }
-      }
-    },
-    "Turn this on in System Settings › General › Login Items.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ativa isto em Definições do Sistema › Geral › Itens de início de sessão."
-          }
-        }
-      }
-    },
-    "Quit Trinco": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sair do Trinco"
-          }
-        }
-      }
-    },
     "Keep Awake": {
       "localizations": {
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
             "value": "Manter acordado"
+          }
+        }
+      }
+    },
+    "Until %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Até às %@"
+          }
+        }
+      }
+    },
+    "macOS did not allow it. Try again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS não permitiu. Tenta de novo."
           }
         }
       }
@@ -202,42 +232,82 @@
         }
       }
     },
-    "This Mac sleeps as usual": {
+    "Uses more battery. Closing the lid always puts a laptop to sleep.": {
       "localizations": {
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Mac adormece normalmente"
+            "value": "Gasta mais bateria. Fechar a tampa adormece sempre o portátil."
           }
         }
       }
     },
-    "On until you turn it off": {
+    "General": {
       "localizations": {
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ligado até desligares"
+            "value": "Geral"
           }
         }
       }
     },
-    "On until %@": {
+    "Open at login": {
       "localizations": {
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ligado até às %@"
+            "value": "Abrir no arranque"
           }
         }
       }
     },
-    "macOS did not allow it. Try again.": {
+    "Turn this on in System Settings › General › Login Items.": {
       "localizations": {
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O macOS não permitiu. Tenta de novo."
+            "value": "Ativa isto em Definições do Sistema › Geral › Itens de início de sessão."
+          }
+        }
+      }
+    },
+    "Settings…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definições…"
+          }
+        }
+      }
+    },
+    "Trinco Settings": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definições do Trinco"
+          }
+        }
+      }
+    },
+    "Quit Trinco": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sair do Trinco"
+          }
+        }
+      }
+    },
+    "Trinco": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trinco"
           }
         }
       }
@@ -278,36 +348,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deixa o Mac voltar a adormecer normalmente."
-          }
-        }
-      }
-    },
-    "Trinco": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trinco"
-          }
-        }
-      }
-    },
-    "Settings…": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Definições…"
-          }
-        }
-      }
-    },
-    "To change Caps Lock, allow Trinco in System Settings › Privacy & Security › %@. It never records or sends what you type.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para mudar o Caps Lock, autoriza o Trinco em Definições do Sistema › Privacidade e segurança › %@ (nome em inglês). Nunca grava nem envia o que escreves."
           }
         }
       }
