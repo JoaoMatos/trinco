@@ -109,6 +109,10 @@ Interface text is in English in the code and translated in `Localizable.xcstring
 `scripts/release.sh 0.2.0` builds the current commit and publishes it. A fork needs its own certificate, so change
 the signature and address in `scripts/install.sh`.
 
+Keep a private backup of `~/.config/trinco-signing`. Without that key, updates get a new signature: the installer
+refuses them until it is changed, and everyone has to give the permission again. Never commit or share it, because
+anything signed with it could pass for Trinco.
+
 ## Licence
 
 [MIT](LICENSE)
