@@ -9,6 +9,11 @@ struct TrincoApp: App {
             MenuView(hyperKey: delegate.hyperKey, keepAwake: .shared)
         }
         .menuBarExtraStyle(.window)
+
+        Settings {
+            SettingsView(hyperKey: delegate.hyperKey, keepAwake: .shared)
+        }
+        .windowResizability(.contentSize)
     }
 }
 

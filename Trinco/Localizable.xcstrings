@@ -82,26 +82,6 @@
         }
       }
     },
-    "Trinco needs your permission to change what Caps Lock does. It never records or sends what you type.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Trinco precisa da tua permissão para mudar o que o Caps Lock faz. Nunca grava nem envia o que escreves."
-          }
-        }
-      }
-    },
-    "In System Settings › Privacy & Security, allow Trinco under “%@”.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Em Definições do Sistema › Privacidade e segurança, autoriza o Trinco em “%@” (nome em inglês)."
-          }
-        }
-      }
-    },
     "Give Permission…": {
       "localizations": {
         "pt-PT": {
@@ -308,6 +288,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trinco"
+          }
+        }
+      }
+    },
+    "Settings…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definições…"
+          }
+        }
+      }
+    },
+    "To change Caps Lock, allow Trinco in System Settings › Privacy & Security › %@. It never records or sends what you type.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para mudar o Caps Lock, autoriza o Trinco em Definições do Sistema › Privacidade e segurança › %@ (nome em inglês). Nunca grava nem envia o que escreves."
           }
         }
       }

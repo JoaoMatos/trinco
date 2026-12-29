@@ -5,15 +5,21 @@ struct KeepAwakeSection: View {
 
     var body: some View {
         FeatureSection("Keep Awake", subtitle: subtitle, isOn: $keepAwake.isOn) {
-            ChoiceRow(title: "Duration", selection: $keepAwake.duration) {
-                Text("30 minutes").tag(KeepAwakeDuration.halfHour)
-                Text("1 hour").tag(KeepAwakeDuration.oneHour)
-                Text("2 hours").tag(KeepAwakeDuration.twoHours)
-                Text("5 hours").tag(KeepAwakeDuration.fiveHours)
-                Divider()
-                Text("No limit").tag(KeepAwakeDuration.unlimited)
+            HStack {
+                Text("Duration").accessibilityHidden(true)
+                Spacer()
+                Picker("Duration", selection: $keepAwake.duration) {
+                    Text("30 minutes").tag(KeepAwakeDuration.halfHour)
+                    Text("1 hour").tag(KeepAwakeDuration.oneHour)
+                    Text("2 hours").tag(KeepAwakeDuration.twoHours)
+                    Text("5 hours").tag(KeepAwakeDuration.fiveHours)
+                    Divider()
+                    Text("No limit").tag(KeepAwakeDuration.unlimited)
+                }
+                .labelsHidden()
+                .fixedSize()
             }
-            Toggle("Keep display on", isOn: $keepAwake.keepsDisplayOn)
+            .controlSize(.small)
         }
     }
 

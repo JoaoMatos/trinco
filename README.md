@@ -47,7 +47,8 @@ permission used by apps that control the whole Mac. Trinco uses it only for the 
 ## Adding a feature
 
 Each feature is a folder in `Trinco/Features` with its own model and a `FeatureSection` view.
-Add the view to `MenuView.swift`, and any Spotlight actions to `TrincoShortcuts.swift`.
+Add the view to `MenuView.swift`, options that people set once to `SettingsView.swift`,
+and any Spotlight actions to `TrincoShortcuts.swift`.
 Features must not use the keyboard code in `HyperKey`, and ask for a permission only when turned on.
 
 Interface text is in English in the code and translated in `Localizable.xcstrings`.

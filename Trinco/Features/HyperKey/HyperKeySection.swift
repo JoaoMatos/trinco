@@ -10,18 +10,10 @@ struct HyperKeySection: View {
                 PermissionNotice(request: hyperKey.requestPermission)
             case .failed:
                 Text("macOS refused access to the keyboard. Quit Trinco and open it again.")
-                    .font(.callout)
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
             case .active, .off:
                 EmptyView()
-            }
-            if hyperKey.isEnabled {
-                ChoiceRow(title: "Tapped alone", selection: $hyperKey.tapAction) {
-                    Text("Escape").tag(TapAction.escape)
-                    Text("Caps Lock").tag(TapAction.capsLock)
-                    Text("Nothing").tag(TapAction.nothing)
-                }
-                Toggle("Include Shift", isOn: $hyperKey.includesShift)
             }
         }
     }
@@ -36,12 +28,12 @@ private struct PermissionNotice: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Trinco needs your permission to change what Caps Lock does. It never records or sends what you type.")
-            Text("In System Settings › Privacy & Security, allow Trinco under “\(Self.settingName)”.")
+            Text("To change Caps Lock, allow Trinco in System Settings › Privacy & Security › \(Self.settingName). It never records or sends what you type.")
                 .foregroundStyle(.secondary)
             Button("Give Permission…", action: request)
+                .controlSize(.small)
         }
-        .font(.callout)
+        .font(.subheadline)
         .fixedSize(horizontal: false, vertical: true)
     }
 

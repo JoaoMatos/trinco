@@ -1,0 +1,14 @@
+{
+  "fill" : { "automatic-gradient" : "display-p3:0.93000,0.55000,0.16000,1.00000" },
+  "groups" : [
+    {
+      "layers" : [
+        { "image-name" : "arrow.svg", "name" : "arrow" },
+        { "image-name" : "latch.svg", "name" : "latch" }
+      ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    }
+  ],
+  "supported-platforms" : { "squares" : [ "macOS" ] }
+}
