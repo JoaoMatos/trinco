@@ -2,67 +2,112 @@
 
 A small macOS menu bar app that does a few things well. *Trinco* is Portuguese for a door latch.
 
-- **Hyper Key**: hold Caps Lock for ⌃⌥⇧⌘. Tapping it can send Escape, switch Caps Lock, or do nothing.
-- **Shortcuts**: hold Caps Lock and press a key to open an app, a file or a folder.
-  If the app is already in front, the same key hides it.
-  A key can also make the window in front full screen, or fill the screen with it. Press it again to undo.
+- **Hyper Key**: hold Caps Lock for ⌃⌥⇧⌘. Tapping it alone does nothing, or can send Escape or switch Caps Lock.
+- **Shortcuts**: hold Caps Lock and press a key you choose to:
+  - open an app, a file or a folder. If the app is already in front, the same key hides it.
+  - make the window in front full screen, or fill the screen with it. Press again to undo.
 - **Keep Awake**: stop the Mac from sleeping when idle, for a set time or until you turn it off. Also available as a Spotlight action.
 
 No dependencies, no network code, no telemetry. The code that handles keystrokes is in
 [`KeyboardTap.swift`](Trinco/Features/HyperKey/KeyboardTap.swift) and [`Core`](Core/Sources/TrincoCore).
-It changes events as they pass and never records them.
+It changes events as they pass and never records what you type.
 
 This is a personal project, shared as is. Issues and pull requests may go unanswered.
 
 ## Install
 
-Requires macOS 26 or later, and Xcode 26 to build.
+Requires macOS 26 or later. In Terminal:
 
 ```sh
-scripts/setup-signing.sh   # once: a signing certificate that stays on your Mac
-scripts/build.sh           # creates build/Trinco.app
+curl -fsSL https://raw.githubusercontent.com/JoaoMatos/trinco/main/scripts/install.sh | bash
 ```
 
-Move `Trinco.app` to Applications, open it, and choose **Give Permission…** in the window that appears.
-To see that window again, choose **Settings…** in the menu bar panel or open Trinco a second time.
+Run the same line again to update. [The script](scripts/install.sh) downloads the latest release, checks its
+signature, puts Trinco in Applications and opens it. Your shortcuts and the permission are kept.
 
-The first script is optional. Without it, macOS treats every build as a new app and you have to give the permission again.
+Trinco is not notarised by Apple, because that needs a paid developer account. macOS therefore blocks a copy
+downloaded with a browser, but not one installed this way. If you would rather not trust a stranger's build,
+[build it yourself](#build-it-yourself).
+
+### First steps
+
+1. Turn off the Hyper Key in Raycast, Karabiner or similar apps. Only one can own Caps Lock.
+2. Choose **Give Permission…** in the window that opens, and turn on Trinco in System Settings.
+3. In **Settings › Shortcuts**, choose **Add App…** or **Add Other**, then press the key you want.
+
+To see that window again, choose **Settings…** in the menu bar panel or open Trinco a second time.
 
 ### The permission
 
-Changing what a key does requires the setting that macOS 26 calls *Accessibility* and macOS 27.3 calls
-*System & App Protection Override*. macOS describes it in broad terms because it is the same
-permission used by apps that control the whole Mac. Trinco uses it for the keyboard, and to resize the window
-in front when you press a key you chose for that. It never reads what is in a window.
+Changing what a key does requires a setting in Privacy & Security that Apple keeps renaming: *Accessibility* in
+macOS 26, *Device Control and Data Access* in macOS 27.0 to 27.2, and *System & App Protection Override* from 27.3.
+macOS describes it in broad terms because it is the same permission used by apps that control the whole Mac.
+Trinco uses it for the keyboard, and to resize the window in front when you press a key you chose for that.
+It never reads what is in a window.
+
+### Remove
+
+Quit Trinco from its panel, which gives Caps Lock back, and move it from Applications to the Bin.
+Then remove it from the permission's list in System Settings.
 
 ## Good to know
 
 - Shortcuts are ordinary macOS global shortcuts for ⌃⌥⇧⌘ and a key, so they also work over Screen Sharing.
   Caps Lock itself does not: it is remapped only on keyboards connected to the Mac that runs Trinco.
-- If you hear the alert sound, no app uses that Caps Lock combination. That is macOS, not Trinco.
-- Hyper Key does not work in password fields. macOS hides the keyboard from other apps there.
-- Turn off the Hyper Key in Raycast, Karabiner or similar apps first. Only one can own Caps Lock.
-  Trinco checks every few seconds that each keyboard still has its mapping, and restores it if another app cleared it.
-- Turn off Hyper Key or quit Trinco before removing its permission in System Settings.
-- If Trinco crashes, Caps Lock does nothing until you open it again or restart the Mac. To fix it by hand
-  (this also clears key mappings made by other tools):
-
-  ```sh
-  hidutil property --set '{"UserKeyMapping":[]}'
-  ```
-
+- If you hear the alert sound, either no app uses that Caps Lock combination, or the window in front cannot be
+  resized or has no full screen mode.
+- Password fields and some terminals turn on *secure input*, which hides the keyboard from other apps. Trinco then
+  uses a second route for its own shortcuts, but Caps Lock cannot act as ⌃⌥⇧⌘ for other apps.
+- For halves, quarters and other window positions, see **Window › Move & Resize** in any app. macOS has shortcuts for them.
+- Trinco checks every few seconds that each keyboard still has its mapping, and restores it if another app cleared it.
 - Closing the lid still puts a laptop to sleep.
+- Turn off Hyper Key or quit Trinco before removing its permission in System Settings.
 
-## Adding a feature
+### If something goes wrong
 
-Each feature is a folder in `Trinco/Features` with its own model and two small views: a `FeatureCard` for
-`PanelView.swift` and, if it needs them, options for `SettingsView.swift`. Spotlight actions go in `TrincoShortcuts.swift`.
+Trinco notes what it does in the macOS log: when Caps Lock goes down and up, which kind of shortcut ran, and which
+app turned on secure input. It never notes other keys.
+
+```sh
+/usr/bin/log show --last 5m --style compact --predicate 'subsystem == "io.github.joaomatos.trinco"'
+```
+
+If Trinco crashes, Caps Lock does nothing until you open it again or restart the Mac. To fix it by hand
+(this also clears key mappings made by other tools):
+
+```sh
+hidutil property --set '{"UserKeyMapping":[]}'
+```
+
+## Build it yourself
+
+Requires Xcode 26.
+
+```sh
+git clone https://github.com/JoaoMatos/trinco.git && cd trinco
+scripts/setup-signing.sh   # once: a signing certificate that stays on your Mac
+scripts/build.sh           # runs the tests and creates build/Trinco.app
+```
+
+Then move `build/Trinco.app` to Applications and open it. The signing script is optional. Without it, macOS treats
+every build as a new app and you have to give the permission again.
+
+### Adding a feature
+
+Each feature is a folder in `Trinco/Features` with its own model and views: a `FeatureCard` for `PanelView.swift` and,
+if it needs them, options for `SettingsView.swift`. Spotlight actions go in `TrincoShortcuts.swift`.
+To let a key do something new to a window, add a case to `WindowAction.swift`.
 Features must not use the keyboard code in `HyperKey`, and ask for a permission only when turned on.
 
 The panel follows the style of Control Center, and settings use a standard Mac settings window.
 Use system controls, fonts, colours and symbols, so Trinco changes with macOS.
 
 Interface text is in English in the code and translated in `Localizable.xcstrings`.
+
+### Releasing
+
+`scripts/release.sh 0.2.0` builds the current commit and publishes it. A fork needs its own certificate, so change
+the signature and address in `scripts/install.sh`.
 
 ## Licence
 

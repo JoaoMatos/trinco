@@ -25,5 +25,5 @@ else
   echo "Note: run scripts/setup-signing.sh first, or macOS will ask for the permission again after every build."
 fi
 codesign --verify --strict build/Trinco.app
-ditto -c -k --keepParent build/Trinco.app build/Trinco.zip
+ditto -c -k --norsrc --noextattr --keepParent build/Trinco.app build/Trinco.zip
 echo "Built build/Trinco.app"
