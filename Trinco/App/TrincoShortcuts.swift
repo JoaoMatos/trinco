@@ -15,5 +15,17 @@ struct TrincoShortcuts: AppShortcutsProvider {
             shortTitle: "Allow Sleep",
             systemImageName: "moon.zzz"
         )
+        AppShortcut(
+            intent: ShowProcessesIntent(),
+            phrases: ["Show processes with \(.applicationName)"],
+            shortTitle: "Processes",
+            systemImageName: "gauge.with.dots.needle.67percent"
+        )
+        AppShortcut(
+            intent: ShowPortsIntent(),
+            phrases: ["Show ports with \(.applicationName)"],
+            shortTitle: "Ports",
+            systemImageName: "network"
+        )
     }
 }

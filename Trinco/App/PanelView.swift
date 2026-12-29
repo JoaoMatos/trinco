@@ -10,6 +10,7 @@ struct PanelView: View {
         VStack(spacing: 8) {
             HyperKeyCard(hyperKey: hyperKey, showSettings: showSettings)
             KeepAwakeCard(keepAwake: keepAwake)
+            ProcessesTiles()
             HStack {
                 Button("Settings…") { showSettings(nil) }
                     .keyboardShortcut(",")

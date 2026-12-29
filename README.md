@@ -6,8 +6,9 @@ A small macOS menu bar app that does a few things well. *Trinco* is Portuguese f
 - **Shortcuts**: hold Caps Lock and press a key you choose to:
   - open an app, a file or a folder. If the app is already in front, the same key hides it.
   - make the window in front full screen, or fill the screen with it. Press again to undo.
-  - find a process by name, folder or port (`3000`, or `:3000` for ports only) and quit it with Return, or force it
-    to quit with ⌥Return.
+  - open the processes or ports window.
+- **Processes and Ports**: find a process by name, folder or port (`3000`, or `:3000` for ports only) and quit it with
+  Return, or force it to quit with ⌥Return. Open it from the panel, with a shortcut, or from Spotlight.
 - **Keep Awake**: stop the Mac from sleeping when idle, for a set time or until you turn it off. Also available as a Spotlight action.
 
 No dependencies, no network code, no telemetry. The code that handles keystrokes is in

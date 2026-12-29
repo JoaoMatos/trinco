@@ -691,6 +691,56 @@
           }
         }
       }
+    },
+    "Find and quit by name or port": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procurar e encerrar por nome ou porta"
+          }
+        }
+      }
+    },
+    "Show Processes": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar processos"
+          }
+        }
+      }
+    },
+    "Show Ports": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar portas"
+          }
+        }
+      }
+    },
+    "Finds a running process by name or port, to quit it.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procura um processo por nome ou porta, para o encerrar."
+          }
+        }
+      }
+    },
+    "Shows which processes have a port open, to quit them.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra os processos com uma porta aberta, para os encerrar."
+          }
+        }
+      }
     }
   }
 }

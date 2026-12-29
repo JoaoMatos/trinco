@@ -14,8 +14,13 @@ final class ProcessesWindow: NSObject, NSWindowDelegate {
 
     /// The same shortcut opens and closes it. The other one switches between processes and ports.
     func toggle(_ mode: ProcessList.Mode) {
+        if let panel, panel.isVisible, list.mode == mode { close() } else { show(mode) }
+    }
+
+    func show(_ mode: ProcessList.Mode) {
         if let panel, panel.isVisible {
-            if list.mode == mode { close() } else { list.mode = mode }
+            list.mode = mode
+            panel.makeKeyAndOrderFront(nil)
             return
         }
         let panel = panel ?? makePanel()

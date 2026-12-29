@@ -21,6 +21,26 @@
           }
         }
       }
+    },
+    "Show processes with ${applicationName}": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar processos com o ${applicationName}"
+          }
+        }
+      }
+    },
+    "Show ports with ${applicationName}": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar portas com o ${applicationName}"
+          }
+        }
+      }
     }
   }
 }
