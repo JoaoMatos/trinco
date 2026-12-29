@@ -52,31 +52,6 @@ import Testing
         #expect(machine.handle(.hyperUp, at: 0.2) == .swallow)
     }
 
-    @Test mutating func shortcutRunsOnceAndAppsNeverSeeTheKey() {
-        machine.shortcutKeys = [1]
-        _ = machine.handle(.hyperDown, at: 0)
-        #expect(machine.handle(.keyDown(code: 1, isRepeat: false), at: 0.05) == .runShortcut(code: 1))
-        #expect(machine.handle(.keyDown(code: 1, isRepeat: true), at: 0.5) == .swallow)
-        // Released after Hyper: the key-up still belongs to the shortcut.
-        #expect(machine.handle(.hyperUp, at: 0.6) == .swallow)
-        #expect(machine.handle(.keyUp(code: 1), at: 0.7) == .swallow)
-        // Without Hyper it is an ordinary key again.
-        #expect(machine.handle(.keyDown(code: 1, isRepeat: false), at: 1) == .pass)
-        #expect(machine.handle(.keyUp(code: 1), at: 1.1) == .pass)
-    }
-
-    @Test mutating func otherKeysStillGetModifiersWhenShortcutsExist() {
-        machine.shortcutKeys = [1]
-        _ = machine.handle(.hyperDown, at: 0)
-        #expect(machine.handle(.keyDown(code: 2, isRepeat: false), at: 0.05) == .addModifiers)
-    }
-
-    @Test mutating func resetKeepsShortcuts() {
-        machine.shortcutKeys = [1]
-        machine.reset()
-        #expect(machine.shortcutKeys == [1])
-    }
-
     @Test mutating func resetReleasesAStuckHyper() {
         _ = machine.handle(.hyperDown, at: 0)
         machine.reset()

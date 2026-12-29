@@ -17,23 +17,16 @@ public struct HyperKeyMachine: Sendable {
         case addModifiers
         /// Swallow the event and perform the "tapped alone" action.
         case swallowAndTap
-        /// Swallow the event and run the shortcut assigned to this key.
-        case runShortcut(code: Int64)
     }
 
     /// Longest press that still counts as a tap.
     public static let tapWindow: TimeInterval = 0.25
-
-    /// Keys that run a shortcut when pressed with Hyper. Apps never see them.
-    public var shortcutKeys: Set<Int64> = []
 
     private var heldSince: TimeInterval?
     private var usedWithOtherKey = false
     /// Keys pressed while Hyper was held. Their key-up gets the same modifiers, even if Hyper is
     /// released first, so apps always see a matching pair.
     private var hyperKeys: Set<Int64> = []
-    /// Shortcut keys still held down, whose repeats and key-up must be swallowed too.
-    private var runningKeys: Set<Int64> = []
 
     public init() {}
 
@@ -57,25 +50,18 @@ public struct HyperKeyMachine: Sendable {
 
         case let .keyDown(code, isRepeat):
             if isRepeat {
-                if runningKeys.contains(code) { return .swallow }
                 // A key that was already down before Hyper keeps repeating as itself.
                 return hyperKeys.contains(code) ? .addModifiers : .pass
             }
-            runningKeys.remove(code)
             guard isHeld else {
                 hyperKeys.remove(code)
                 return .pass
             }
             usedWithOtherKey = true
-            if shortcutKeys.contains(code) {
-                runningKeys.insert(code)
-                return .runShortcut(code: code)
-            }
             hyperKeys.insert(code)
             return .addModifiers
 
         case let .keyUp(code):
-            if runningKeys.remove(code) != nil { return .swallow }
             return hyperKeys.remove(code) != nil ? .addModifiers : .pass
 
         case .modifierChanged:
@@ -84,10 +70,7 @@ public struct HyperKeyMachine: Sendable {
         }
     }
 
-    /// Forgets held keys. Shortcuts stay.
     public mutating func reset() {
-        let shortcutKeys = shortcutKeys
         self = HyperKeyMachine()
-        self.shortcutKeys = shortcutKeys
     }
 }

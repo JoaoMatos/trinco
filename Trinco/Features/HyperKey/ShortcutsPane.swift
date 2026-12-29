@@ -34,6 +34,8 @@ struct ShortcutsPane: View {
                 HStack(alignment: .firstTextBaseline) {
                     if let conflict {
                         Text("That key already opens \(conflict).").foregroundStyle(.red)
+                    } else if let key = hyperKey.refusedKeys.first {
+                        Text("Another app is already using \(KeyName.of(key)).").foregroundStyle(.red)
                     } else if hyperKey.status != .active {
                         Text("Shortcuts work when Hyper Key is on.")
                     }
@@ -46,6 +48,8 @@ struct ShortcutsPane: View {
         }
         .formStyle(.grouped)
         .background(KeyRecorder(isActive: recording != nil, onKey: recorded))
+        .onChange(of: recording) { hyperKey.pausesShortcuts = recording != nil }
+        .onDisappear { recording = nil; hyperKey.pausesShortcuts = false }
     }
 
     private func recorded(_ key: Int64?) {

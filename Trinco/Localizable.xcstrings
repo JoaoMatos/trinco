@@ -511,6 +511,16 @@
           }
         }
       }
+    },
+    "Another app is already using %@.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outra app já usa %@."
+          }
+        }
+      }
     }
   }
 }

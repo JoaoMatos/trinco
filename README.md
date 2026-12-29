@@ -34,7 +34,8 @@ permission used by apps that control the whole Mac. Trinco uses it only for the 
 
 ## Good to know
 
-- A key used by a Trinco shortcut never reaches other apps while Caps Lock is held. All other keys do, with ⌃⌥⇧⌘.
+- Shortcuts are ordinary macOS global shortcuts for ⌃⌥⇧⌘ and a key, so they also work over Screen Sharing.
+  Caps Lock itself does not: it is remapped only on keyboards connected to the Mac that runs Trinco.
 - Hyper Key does not work in password fields. macOS hides the keyboard from other apps there.
 - Turn off the Hyper Key in Raycast, Karabiner or similar apps first. Only one can own Caps Lock.
 - Turn off Hyper Key or quit Trinco before removing its permission in System Settings.
