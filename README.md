@@ -38,6 +38,7 @@ permission used by apps that control the whole Mac. Trinco uses it only for the 
   Caps Lock itself does not: it is remapped only on keyboards connected to the Mac that runs Trinco.
 - Hyper Key does not work in password fields. macOS hides the keyboard from other apps there.
 - Turn off the Hyper Key in Raycast, Karabiner or similar apps first. Only one can own Caps Lock.
+  Trinco checks every few seconds that each keyboard still has its mapping, and restores it if another app cleared it.
 - Turn off Hyper Key or quit Trinco before removing its permission in System Settings.
 - If Trinco crashes, Caps Lock does nothing until you open it again or restart the Mac. To fix it by hand
   (this also clears key mappings made by other tools):

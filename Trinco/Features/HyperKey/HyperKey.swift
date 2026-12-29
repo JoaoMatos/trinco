@@ -5,8 +5,10 @@ import Observation
 /// Turns the Hyper Key on and off, and keeps it healthy while the permission comes and goes.
 @MainActor @Observable
 final class HyperKey {
-    enum Status {
+    enum Status: Equatable {
         case off, active, needsPermission, failed
+        /// The keyboard would not let Caps Lock be changed.
+        case refused(keyboard: String)
     }
 
     private(set) var status = Status.off
@@ -32,6 +34,7 @@ final class HyperKey {
     @ObservationIgnored private lazy var globalShortcuts = GlobalShortcuts { [shortcuts] in shortcuts.run(key: $0) }
     @ObservationIgnored private var tap: KeyboardTap?
     @ObservationIgnored private var timer: Timer?
+    @ObservationIgnored private var ticks = 0
     @ObservationIgnored private let keyboards = KeyboardWatcher()
 
     init(defaults: UserDefaults = .standard) {
@@ -88,6 +91,9 @@ final class HyperKey {
         if let tap {
             // Password fields hide key-ups from us; without this Hyper could stay "held".
             if IsSecureEventInputEnabled() { tap.reset() }
+            // Looking at every keyboard costs a few milliseconds, so not on every tick.
+            ticks += 1
+            if ticks.isMultiple(of: 3) { remap() }
             return
         }
         turnOn()
@@ -98,19 +104,26 @@ final class HyperKey {
             setStatus(.failed)
             return
         }
-        guard KeyRemapper.enable() else {
-            tap.stop()
-            setStatus(.failed)
-            return
-        }
         self.tap = tap
         CapsLock.turnOff()
-        setStatus(.active)
+        remap()
+    }
+
+    /// Makes sure every keyboard has the mapping, and shows it when one does not.
+    private func remap() {
+        switch KeyRemapper.apply() {
+        case let .applied(changed):
+            // Caps Lock may have been left on while it still worked normally.
+            if changed { CapsLock.turnOff() }
+            setStatus(.active)
+        case let .refused(keyboard):
+            setStatus(.refused(keyboard: keyboard))
+        }
     }
 
     private func turnOff() {
         guard let tap else { return }
-        KeyRemapper.disable()
+        KeyRemapper.remove()
         tap.stop()
         self.tap = nil
     }
@@ -118,7 +131,7 @@ final class HyperKey {
     private func reapply() {
         guard let tap else { return }
         tap.reset()
-        _ = KeyRemapper.enable()
+        remap()
     }
 
     private func configure() {

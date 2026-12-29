@@ -521,6 +521,26 @@
           }
         }
       }
+    },
+    "Not working on %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não funciona em %@"
+          }
+        }
+      }
+    },
+    "%@ does not let Trinco change Caps Lock. Check for another app that remaps keys.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ não deixa o Trinco mudar o Caps Lock. Vê se outra app está a alterar teclas."
+          }
+        }
+      }
     }
   }
 }

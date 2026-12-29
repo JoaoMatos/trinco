@@ -59,6 +59,7 @@ struct HyperKeyCard: View {
         case .off: Text("Off")
         case .needsPermission: Text("Needs permission")
         case .failed: Text("Not working")
+        case let .refused(keyboard): Text("Not working on \(keyboard)")
         }
     }
 }
@@ -109,6 +110,10 @@ struct HyperKeySettings: View {
             }
             if hyperKey.status == .failed {
                 Warning(title: "Not working", detail: "macOS refused access to the keyboard. Quit Trinco and open it again.")
+            }
+
+            if case let .refused(keyboard) = hyperKey.status {
+                Warning(title: "Not working", detail: "\(keyboard) does not let Trinco change Caps Lock. Check for another app that remaps keys.")
             }
 
             Picker("When tapped alone", selection: $hyperKey.tapAction) {

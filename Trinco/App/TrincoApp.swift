@@ -20,7 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     var symbol: String {
         switch hyperKey.status {
-        case .needsPermission, .failed: "exclamationmark.triangle"
+        case .needsPermission, .failed, .refused: "exclamationmark.triangle"
         case _ where KeepAwake.shared.isOn: "cup.and.saucer.fill"
         case .active: "capslock.fill"
         case .off: "capslock"
