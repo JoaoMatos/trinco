@@ -1,0 +1,316 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "Hyper Key": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hyper Key"
+          }
+        }
+      }
+    },
+    "Tapped alone": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque simples"
+          }
+        }
+      }
+    },
+    "Escape": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escape"
+          }
+        }
+      }
+    },
+    "Caps Lock": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caps Lock"
+          }
+        }
+      }
+    },
+    "Nothing": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada"
+          }
+        }
+      }
+    },
+    "Include Shift": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluir Shift"
+          }
+        }
+      }
+    },
+    "Caps Lock → %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caps Lock → %@"
+          }
+        }
+      }
+    },
+    "macOS refused access to the keyboard. Quit Trinco and open it again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS recusou o acesso ao teclado. Sai do Trinco e volta a abri-lo."
+          }
+        }
+      }
+    },
+    "Trinco needs your permission to change what Caps Lock does. It never records or sends what you type.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Trinco precisa da tua permissão para mudar o que o Caps Lock faz. Nunca grava nem envia o que escreves."
+          }
+        }
+      }
+    },
+    "In System Settings › Privacy & Security, allow Trinco under “%@”.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em Definições do Sistema › Privacidade e segurança, autoriza o Trinco em “%@” (nome em inglês)."
+          }
+        }
+      }
+    },
+    "Give Permission…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar permissão…"
+          }
+        }
+      }
+    },
+    "Open at login": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir no arranque"
+          }
+        }
+      }
+    },
+    "Turn this on in System Settings › General › Login Items.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ativa isto em Definições do Sistema › Geral › Itens de início de sessão."
+          }
+        }
+      }
+    },
+    "Quit Trinco": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sair do Trinco"
+          }
+        }
+      }
+    },
+    "Keep Awake": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter acordado"
+          }
+        }
+      }
+    },
+    "Duration": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duração"
+          }
+        }
+      }
+    },
+    "30 minutes": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 minutos"
+          }
+        }
+      }
+    },
+    "1 hour": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 hora"
+          }
+        }
+      }
+    },
+    "2 hours": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 horas"
+          }
+        }
+      }
+    },
+    "5 hours": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 horas"
+          }
+        }
+      }
+    },
+    "No limit": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem limite"
+          }
+        }
+      }
+    },
+    "Keep display on": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter ecrã ligado"
+          }
+        }
+      }
+    },
+    "This Mac sleeps as usual": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mac adormece normalmente"
+          }
+        }
+      }
+    },
+    "On until you turn it off": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligado até desligares"
+          }
+        }
+      }
+    },
+    "On until %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligado até às %@"
+          }
+        }
+      }
+    },
+    "macOS did not allow it. Try again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS não permitiu. Tenta de novo."
+          }
+        }
+      }
+    },
+    "Stops this Mac from sleeping for a while.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impede o Mac de adormecer durante algum tempo."
+          }
+        }
+      }
+    },
+    "Keep awake: ${duration}": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter acordado: ${duration}"
+          }
+        }
+      }
+    },
+    "Allow Sleep": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixar adormecer"
+          }
+        }
+      }
+    },
+    "Lets this Mac sleep as usual again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixa o Mac voltar a adormecer normalmente."
+          }
+        }
+      }
+    },
+    "Trinco": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trinco"
+          }
+        }
+      }
+    }
+  }
+}

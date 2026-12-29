@@ -16,7 +16,7 @@ struct HyperKeySection: View {
                 EmptyView()
             }
             if hyperKey.isEnabled {
-                Picker("Tapped alone", selection: $hyperKey.tapAction) {
+                ChoiceRow(title: "Tapped alone", selection: $hyperKey.tapAction) {
                     Text("Escape").tag(TapAction.escape)
                     Text("Caps Lock").tag(TapAction.capsLock)
                     Text("Nothing").tag(TapAction.nothing)

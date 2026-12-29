@@ -1,0 +1,26 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "Keep my Mac awake with ${applicationName}": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter o Mac acordado com o ${applicationName}"
+          }
+        }
+      }
+    },
+    "Let my Mac sleep with ${applicationName}": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixar o Mac adormecer com o ${applicationName}"
+          }
+        }
+      }
+    }
+  }
+}

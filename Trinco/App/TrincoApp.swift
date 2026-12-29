@@ -6,7 +6,7 @@ struct TrincoApp: App {
 
     var body: some Scene {
         MenuBarExtra("Trinco", systemImage: delegate.symbol) {
-            MenuView(hyperKey: delegate.hyperKey)
+            MenuView(hyperKey: delegate.hyperKey, keepAwake: .shared)
         }
         .menuBarExtraStyle(.window)
     }
@@ -19,9 +19,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     var symbol: String {
         switch hyperKey.status {
+        case .needsPermission, .failed: "exclamationmark.triangle"
+        case _ where KeepAwake.shared.isOn: "cup.and.saucer.fill"
         case .active: "capslock.fill"
         case .off: "capslock"
-        case .needsPermission, .failed: "exclamationmark.triangle"
         }
     }
 

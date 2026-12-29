@@ -42,3 +42,20 @@ private struct FullWidthCheckbox: ToggleStyle {
         .controlSize(.mini)
     }
 }
+
+/// A menu of choices with its label on the left and the menu on the right, in line with the switches.
+struct ChoiceRow<Value: Hashable, Options: View>: View {
+    let title: LocalizedStringKey
+    @Binding var selection: Value
+    @ViewBuilder let options: Options
+
+    var body: some View {
+        HStack {
+            Text(title).accessibilityHidden(true)
+            Spacer()
+            Picker(title, selection: $selection) { options }
+                .labelsHidden()
+                .fixedSize()
+        }
+    }
+}
