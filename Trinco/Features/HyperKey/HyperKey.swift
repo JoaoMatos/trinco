@@ -1,0 +1,123 @@
+import AppKit
+import Carbon.HIToolbox
+import Observation
+
+/// Turns the Hyper Key on and off, and keeps it healthy while the permission comes and goes.
+@MainActor @Observable
+final class HyperKey {
+    enum Status {
+        case off, active, needsPermission, failed
+    }
+
+    private(set) var status = Status.off
+
+    var isEnabled: Bool {
+        didSet { save(isEnabled, "hyperKey.enabled"); refresh() }
+    }
+    var tapAction: TapAction {
+        didSet { save(tapAction.rawValue, "hyperKey.tapAction"); configure() }
+    }
+    var includesShift: Bool {
+        didSet { save(includesShift, "hyperKey.includesShift"); configure() }
+    }
+
+    @ObservationIgnored private var tap: KeyboardTap?
+    @ObservationIgnored private var timer: Timer?
+    @ObservationIgnored private let keyboards = KeyboardWatcher()
+
+    init(defaults: UserDefaults = .standard) {
+        isEnabled = defaults.object(forKey: "hyperKey.enabled") as? Bool ?? true
+        includesShift = defaults.object(forKey: "hyperKey.includesShift") as? Bool ?? true
+        tapAction = defaults.string(forKey: "hyperKey.tapAction").flatMap(TapAction.init) ?? .escape
+    }
+
+    func start() {
+        // macOS has no public notification for permission changes, so check now and then.
+        let timer = Timer(timeInterval: 2, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.refresh() }
+        }
+        timer.tolerance = 0.5
+        RunLoop.main.add(timer, forMode: .common)
+        self.timer = timer
+
+        NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.reapply() }
+        }
+        keyboards.onConnect = { [weak self] in self?.reapply() }
+        keyboards.start()
+        refresh()
+    }
+
+    /// Gives Caps Lock back. Called when quitting.
+    func shutDown() {
+        timer?.invalidate()
+        turnOff()
+    }
+
+    func requestPermission() {
+        // The value of kAXTrustedCheckOptionPrompt, which Swift 6 cannot import safely.
+        AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
+    }
+
+    private func refresh() {
+        guard isEnabled else {
+            turnOff()
+            setStatus(.off)
+            return
+        }
+        // Without permission Caps Lock must keep working normally, so undo the remap too.
+        guard AXIsProcessTrusted() else {
+            turnOff()
+            setStatus(.needsPermission)
+            return
+        }
+        if let tap {
+            // Password fields hide key-ups from us; without this Hyper could stay "held".
+            if IsSecureEventInputEnabled() { tap.reset() }
+            return
+        }
+        turnOn()
+    }
+
+    private func turnOn() {
+        guard let tap = KeyboardTap.start(includesShift: includesShift, tapAction: tapAction) else {
+            setStatus(.failed)
+            return
+        }
+        guard KeyRemapper.enable() else {
+            tap.stop()
+            setStatus(.failed)
+            return
+        }
+        self.tap = tap
+        CapsLock.turnOff()
+        setStatus(.active)
+    }
+
+    private func turnOff() {
+        guard let tap else { return }
+        KeyRemapper.disable()
+        tap.stop()
+        self.tap = nil
+    }
+
+    private func reapply() {
+        guard let tap else { return }
+        tap.reset()
+        _ = KeyRemapper.enable()
+    }
+
+    private func configure() {
+        tap?.configure(includesShift: includesShift, tapAction: tapAction)
+    }
+
+    private func setStatus(_ new: Status) {
+        if status != new { status = new }
+    }
+
+    private func save(_ value: Any, _ key: String) {
+        UserDefaults.standard.set(value, forKey: key)
+    }
+}

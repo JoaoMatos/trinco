@@ -1,0 +1,76 @@
+import Foundation
+
+/// Decides what happens to each key event. Pure logic: no system calls, nothing is stored or logged
+/// beyond the key codes that are physically held down right now.
+public struct HyperKeyMachine: Sendable {
+    public enum Input: Equatable, Sendable {
+        case hyperDown
+        case hyperUp
+        case keyDown(code: Int64, isRepeat: Bool)
+        case keyUp(code: Int64)
+        case modifierChanged
+    }
+
+    public enum Output: Equatable, Sendable {
+        case pass
+        case swallow
+        case addModifiers
+        /// Swallow the event and perform the "tapped alone" action.
+        case swallowAndTap
+    }
+
+    /// Longest press that still counts as a tap.
+    public static let tapWindow: TimeInterval = 0.25
+
+    private var heldSince: TimeInterval?
+    private var usedWithOtherKey = false
+    /// Keys pressed while Hyper was held. Their key-up gets the same modifiers, even if Hyper is
+    /// released first, so apps always see a matching pair.
+    private var hyperKeys: Set<Int64> = []
+
+    public init() {}
+
+    public var isHeld: Bool { heldSince != nil }
+
+    public mutating func handle(_ input: Input, at time: TimeInterval) -> Output {
+        switch input {
+        case .hyperDown:
+            if heldSince == nil {
+                heldSince = time
+                usedWithOtherKey = false
+            }
+            return .swallow
+
+        case .hyperUp:
+            defer { heldSince = nil }
+            guard let heldSince, !usedWithOtherKey, time - heldSince <= Self.tapWindow else {
+                return .swallow
+            }
+            return .swallowAndTap
+
+        case let .keyDown(code, isRepeat):
+            if isRepeat {
+                // A key that was already down before Hyper keeps repeating as itself.
+                return hyperKeys.contains(code) ? .addModifiers : .pass
+            }
+            guard isHeld else {
+                hyperKeys.remove(code)
+                return .pass
+            }
+            usedWithOtherKey = true
+            hyperKeys.insert(code)
+            return .addModifiers
+
+        case let .keyUp(code):
+            return hyperKeys.remove(code) != nil ? .addModifiers : .pass
+
+        case .modifierChanged:
+            if isHeld { usedWithOtherKey = true }
+            return .pass
+        }
+    }
+
+    public mutating func reset() {
+        self = HyperKeyMachine()
+    }
+}

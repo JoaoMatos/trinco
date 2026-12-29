@@ -1,0 +1,129 @@
+import ApplicationServices
+import Foundation
+import TrincoCore
+
+enum TapAction: String, CaseIterable, Sendable {
+    case escape, capsLock, nothing
+}
+
+/// The only code in Trinco that sees keystrokes. It changes events in place and keeps no record of them.
+///
+/// It runs on its own thread so that a busy interface can never slow down typing.
+final class KeyboardTap: @unchecked Sendable {
+    private let lock = NSLock()
+    // Guarded by `lock`.
+    private var handler: HyperKeyEventHandler
+    private var tapAction: TapAction
+
+    private let port: CFMachPort
+    private let runLoop: CFRunLoop
+
+    /// Returns nil when macOS refuses, normally because the permission is missing.
+    static func start(includesShift: Bool, tapAction: TapAction) -> KeyboardTap? {
+        let events: [CGEventType] = [.keyDown, .keyUp, .flagsChanged]
+        let mask = events.reduce(CGEventMask(0)) { $0 | (1 << $1.rawValue) }
+        let box = Box()
+        guard let port = CGEvent.tapCreate(
+            tap: .cghidEventTap,
+            place: .headInsertEventTap,
+            options: .defaultTap,
+            eventsOfInterest: mask,
+            callback: { proxy, type, event, context in
+                guard let context else { return Unmanaged.passUnretained(event) }
+                let box = Unmanaged<Box>.fromOpaque(context).takeUnretainedValue()
+                return box.tap?.process(proxy, type, event) ?? Unmanaged.passUnretained(event)
+            },
+            userInfo: Unmanaged.passUnretained(box).toOpaque()
+        ) else { return nil }
+
+        // The thread owns `box`, so it outlives every callback.
+        nonisolated(unsafe) var loop: CFRunLoop?
+        nonisolated(unsafe) let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, port, 0)
+        let ready = DispatchSemaphore(value: 0)
+        let go = DispatchSemaphore(value: 0)
+        let thread = Thread {
+            loop = CFRunLoopGetCurrent()
+            CFRunLoopAddSource(CFRunLoopGetCurrent(), source, .commonModes)
+            ready.signal()
+            go.wait()
+            CFRunLoopRun()
+            withExtendedLifetime(box) {}
+        }
+        thread.name = "Trinco keyboard"
+        thread.qualityOfService = .userInteractive
+        thread.start()
+        ready.wait()
+        let tap = KeyboardTap(port: port, runLoop: loop!, includesShift: includesShift, tapAction: tapAction)
+        box.tap = tap
+        go.signal()
+        return tap
+    }
+
+    private init(port: CFMachPort, runLoop: CFRunLoop, includesShift: Bool, tapAction: TapAction) {
+        self.port = port
+        self.runLoop = runLoop
+        self.handler = HyperKeyEventHandler(includesShift: includesShift)
+        self.tapAction = tapAction
+    }
+
+    func configure(includesShift: Bool, tapAction: TapAction) {
+        lock.withLock {
+            handler.includesShift = includesShift
+            self.tapAction = tapAction
+        }
+    }
+
+    /// Forgets held keys, for when a key-up may have been missed.
+    func reset() {
+        lock.withLock { handler.reset() }
+    }
+
+    func stop() {
+        CGEvent.tapEnable(tap: port, enable: false)
+        CFMachPortInvalidate(port)
+        CFRunLoopStop(runLoop)
+    }
+
+    private func process(_ proxy: CGEventTapProxy, _ type: CGEventType, _ event: CGEvent) -> Unmanaged<CGEvent>? {
+        let original = Unmanaged.passUnretained(event)
+        if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+            reset()
+            // Turning the tap back on without permission can freeze the keyboard.
+            if AXIsProcessTrusted() { CGEvent.tapEnable(tap: port, enable: true) }
+            return original
+        }
+
+        let (result, action) = lock.withLock {
+            (handler.handle(type, event, at: ProcessInfo.processInfo.systemUptime), tapAction)
+        }
+        switch result {
+        case .deliver:
+            return original
+        case .swallow:
+            return nil
+        case .swallowAndTap:
+            perform(action, proxy)
+            return nil
+        }
+    }
+
+    private func perform(_ action: TapAction, _ proxy: CGEventTapProxy) {
+        switch action {
+        case .escape:
+            for isDown in [true, false] {
+                let event = CGEvent(keyboardEventSource: nil, virtualKey: 0x35, keyDown: isDown)
+                event?.flags = []
+                event?.tapPostEvent(proxy)
+            }
+        case .capsLock:
+            // Talks to a driver, so keep it out of the typing path.
+            DispatchQueue.global(qos: .userInteractive).async { CapsLock.toggle() }
+        case .nothing:
+            break
+        }
+    }
+
+    private final class Box: @unchecked Sendable {
+        var tap: KeyboardTap?
+    }
+}
