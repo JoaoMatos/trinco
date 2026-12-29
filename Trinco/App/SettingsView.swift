@@ -2,8 +2,11 @@ import SwiftUI
 
 /// Choices people make once. Everything used day to day is in the menu.
 struct SettingsView: View {
+    static let width: CGFloat = 460
+
     let hyperKey: HyperKey
     let keepAwake: KeepAwake
+    var onHeightChange: (CGFloat) -> Void = { _ in }
 
     var body: some View {
         Form {
@@ -16,6 +19,8 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .scrollDisabled(true)
         .fixedSize(horizontal: false, vertical: true)
-        .frame(width: 460)
+        .onGeometryChange(for: CGFloat.self, of: \.size.height, action: onHeightChange)
+        .frame(width: Self.width)
+        .frame(maxHeight: .infinity, alignment: .top)
     }
 }

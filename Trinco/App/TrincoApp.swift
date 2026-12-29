@@ -14,9 +14,7 @@ struct TrincoApp: App {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let hyperKey = HyperKey()
-    private(set) lazy var settings = SettingsWindow { [hyperKey] in
-        SettingsView(hyperKey: hyperKey, keepAwake: .shared)
-    }
+    private(set) lazy var settings = SettingsWindow(hyperKey: hyperKey, keepAwake: .shared)
     private var signals: [DispatchSourceSignal] = []
 
     var symbol: String {
