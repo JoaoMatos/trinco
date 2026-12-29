@@ -51,8 +51,24 @@ final class ShortcutStore {
         items[index].key = key
     }
 
+    /// Opens the item, or hides its app when that app is already in front, so one key goes back and forth.
     func run(key: Int64) {
-        if let item = items.first(where: { $0.key == key }) { open(item) }
+        guard let item = items.first(where: { $0.key == key }) else { return }
+        if let app = NSWorkspace.shared.frontmostApplication, let bundleID = item.bundleID,
+           app.bundleIdentifier == bundleID, Self.hasVisibleWindow(app) {
+            app.hide()
+        } else {
+            open(item)
+        }
+    }
+
+    /// An app can be in front with every window closed or minimised. Opening it again then brings a
+    /// window back, which is more useful than hiding nothing.
+    private static func hasVisibleWindow(_ app: NSRunningApplication) -> Bool {
+        let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[CFString: Any]]
+        return windows?.contains {
+            $0[kCGWindowOwnerPID] as? pid_t == app.processIdentifier && $0[kCGWindowLayer] as? Int == 0
+        } ?? true
     }
 
     func open(_ item: Shortcut) {

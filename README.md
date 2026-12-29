@@ -4,6 +4,7 @@ A small macOS menu bar app that does a few things well. *Trinco* is Portuguese f
 
 - **Hyper Key**: hold Caps Lock for ⌃⌥⇧⌘. Tapping it can send Escape, switch Caps Lock, or do nothing.
 - **Shortcuts**: hold Caps Lock and press a key to open an app, a file or a folder.
+  If the app is already in front, the same key hides it.
 - **Keep Awake**: stop the Mac from sleeping when idle, for a set time or until you turn it off. Also available as a Spotlight action.
 
 No dependencies, no network code, no telemetry. The code that handles keystrokes is in
