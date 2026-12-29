@@ -5,6 +5,7 @@ A small macOS menu bar app that does a few things well. *Trinco* is Portuguese f
 - **Hyper Key**: hold Caps Lock for ⌃⌥⇧⌘. Tapping it can send Escape, switch Caps Lock, or do nothing.
 - **Shortcuts**: hold Caps Lock and press a key to open an app, a file or a folder.
   If the app is already in front, the same key hides it.
+  A key can also make the window in front full screen, or fill the screen with it. Press it again to undo.
 - **Keep Awake**: stop the Mac from sleeping when idle, for a set time or until you turn it off. Also available as a Spotlight action.
 
 No dependencies, no network code, no telemetry. The code that handles keystrokes is in
@@ -31,7 +32,8 @@ The first script is optional. Without it, macOS treats every build as a new app 
 
 Changing what a key does requires the setting that macOS 26 calls *Accessibility* and macOS 27.3 calls
 *System & App Protection Override*. macOS describes it in broad terms because it is the same
-permission used by apps that control the whole Mac. Trinco uses it only for the keyboard.
+permission used by apps that control the whole Mac. Trinco uses it for the keyboard, and to resize the window
+in front when you press a key you chose for that. It never reads what is in a window.
 
 ## Good to know
 

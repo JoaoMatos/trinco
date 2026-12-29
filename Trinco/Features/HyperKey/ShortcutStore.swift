@@ -1,10 +1,13 @@
 import AppKit
 import Observation
+import SwiftUI
 
-/// Something that Hyper plus a key opens: an app, a file or a folder.
+/// What Hyper plus a key does: open an app, a file or a folder, or change the window in front.
 struct Shortcut: Codable, Identifiable, Equatable {
     var id = UUID()
-    var url: URL
+    /// What to open. Nil for window actions.
+    var url: URL?
+    var action: WindowAction?
     /// Lets an app be found again after it moves.
     var bundleID: String?
     var key: Int64?
@@ -39,6 +42,13 @@ final class ShortcutStore {
         return new.id
     }
 
+    func add(_ action: WindowAction) -> Shortcut.ID {
+        if let existing = items.first(where: { $0.action == action }) { return existing.id }
+        let new = Shortcut(action: action)
+        items.append(new)
+        return new.id
+    }
+
     func remove(_ id: Shortcut.ID) {
         items.removeAll { $0.id == id }
     }
@@ -55,6 +65,10 @@ final class ShortcutStore {
     /// Opens the item, or hides its app when that app is already in front, so one key goes back and forth.
     func run(key: Int64) {
         guard let item = items.first(where: { $0.key == key }) else { return }
+        if item.action != nil {
+            open(item)
+            return
+        }
         let app = item.bundleID.flatMap { NSRunningApplication.runningApplications(withBundleIdentifier: $0).first }
         if let app, isShowing(app, item) {
             log.notice("shortcut: hide")
@@ -85,6 +99,10 @@ final class ShortcutStore {
     }
 
     func open(_ item: Shortcut) {
+        if let action = item.action {
+            action.perform()
+            return
+        }
         guard let url = location(of: item) else {
             NSSound.beep()
             return
@@ -93,17 +111,45 @@ final class ShortcutStore {
     }
 
     func location(of item: Shortcut) -> URL? {
-        if FileManager.default.fileExists(atPath: item.url.path) { return item.url }
+        if let url = item.url, FileManager.default.fileExists(atPath: url.path) { return url }
         return item.bundleID.flatMap { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) }
     }
 
     func name(of item: Shortcut) -> String {
-        let name = FileManager.default.displayName(atPath: (location(of: item) ?? item.url).path)
+        if let action = item.action { return action.name }
+        guard let url = location(of: item) ?? item.url else { return "" }
+        let name = FileManager.default.displayName(atPath: url.path)
         return name.hasSuffix(".app") ? String(name.dropLast(4)) : name
     }
 
     func icon(of item: Shortcut) -> NSImage {
         // Safari is a link to another volume. Following it avoids the alias arrow on its icon.
-        NSWorkspace.shared.icon(forFile: (location(of: item) ?? item.url).resolvingSymlinksInPath().path)
+        NSWorkspace.shared.icon(forFile: (location(of: item) ?? item.url)?.resolvingSymlinksInPath().path ?? "")
+    }
+}
+
+struct ShortcutIcon: View {
+    let item: Shortcut
+    let store: ShortcutStore
+    let size: CGFloat
+
+    var body: some View {
+        Group {
+            if let action = item.action {
+                // App icons have an empty margin, so match the size they appear to have.
+                RoundedRectangle(cornerRadius: size * 0.2, style: .continuous)
+                    .fill(.blue.gradient)
+                    .overlay {
+                        Image(systemName: action.symbol)
+                            .font(.system(size: size * 0.4, weight: .semibold))
+                            .foregroundStyle(.white)
+                    }
+                    .padding(size * 0.09)
+            } else {
+                Image(nsImage: store.icon(of: item)).resizable()
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }

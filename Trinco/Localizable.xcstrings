@@ -352,42 +352,12 @@
         }
       }
     },
-    "Hold Caps Lock and press a key to open": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Caps Lock + tecla para abrir"
-          }
-        }
-      }
-    },
-    "That key already opens %@.": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Essa tecla já abre %@."
-          }
-        }
-      }
-    },
     "Shortcuts work when Hyper Key is on.": {
       "localizations": {
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
             "value": "Os atalhos funcionam com a Hyper Key ligada."
-          }
-        }
-      }
-    },
-    "Add File or Folder…": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicionar ficheiro ou pasta…"
           }
         }
       }
@@ -538,6 +508,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ não deixa o Trinco mudar o Caps Lock. Vê se outra app está a alterar teclas."
+          }
+        }
+      }
+    },
+    "Full Screen": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ecrã completo"
+          }
+        }
+      }
+    },
+    "Fill Screen": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preencher ecrã"
+          }
+        }
+      }
+    },
+    "Hold Caps Lock and press a key": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caps Lock + tecla"
+          }
+        }
+      }
+    },
+    "%@ already uses that key.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ já usa essa tecla."
+          }
+        }
+      }
+    },
+    "Add Other": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar outro"
+          }
+        }
+      }
+    },
+    "File or Folder…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ficheiro ou pasta…"
+          }
+        }
+      }
+    },
+    "Window in front": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Janela em primeiro plano"
           }
         }
       }

@@ -14,7 +14,7 @@ struct ShortcutsPane: View {
             Section {
                 ForEach(store.items) { item in
                     ShortcutRow(
-                        icon: store.icon(of: item), name: store.name(of: item), key: item.key,
+                        icon: ShortcutIcon(item: item, store: store, size: 28), name: store.name(of: item), key: item.key,
                         isRecording: recording == item.id,
                         record: { conflict = nil; recording = recording == item.id ? nil : item.id },
                         remove: { store.remove(item.id) }
@@ -29,18 +29,26 @@ struct ShortcutsPane: View {
                     .frame(maxWidth: .infinity)
                 }
             } header: {
-                Text("Hold Caps Lock and press a key to open")
+                Text("Hold Caps Lock and press a key")
             } footer: {
                 HStack(alignment: .firstTextBaseline) {
                     if let conflict {
-                        Text("That key already opens \(conflict).").foregroundStyle(.red)
+                        Text("\(conflict) already uses that key.").foregroundStyle(.red)
                     } else if let key = hyperKey.refusedKeys.first {
                         Text("Another app is already using \(KeyName.of(key)).").foregroundStyle(.red)
                     } else if hyperKey.status != .active {
                         Text("Shortcuts work when Hyper Key is on.")
                     }
                     Spacer()
-                    Button("Add File or Folder…") { choose(apps: false) }
+                    Menu("Add Other") {
+                        Button("File or Folder…") { choose(apps: false) }
+                        Section("Window in front") {
+                            ForEach(WindowAction.allCases) { action in
+                                Button(action.name, systemImage: action.symbol) { chooseKey(for: store.add(action)) }
+                            }
+                        }
+                    }
+                    .fixedSize()
                     Button("Add App…") { choose(apps: true) }
                         .buttonStyle(.borderedProminent)
                 }
@@ -77,14 +85,18 @@ struct ShortcutsPane: View {
             panel.directoryURL = URL(filePath: "/Applications")
         }
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        // Go straight to choosing the key, which is always the next step.
+        chooseKey(for: store.add(url))
+    }
+
+    /// Go straight to choosing the key, which is always the next step after adding.
+    private func chooseKey(for id: Shortcut.ID) {
         conflict = nil
-        recording = store.add(url)
+        recording = id
     }
 }
 
 private struct ShortcutRow: View {
-    let icon: NSImage
+    let icon: ShortcutIcon
     let name: String
     let key: Int64?
     let isRecording: Bool
@@ -93,7 +105,7 @@ private struct ShortcutRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(nsImage: icon).resizable().frame(width: 28, height: 28).accessibilityHidden(true)
+            icon
             Text(name).lineLimit(1).truncationMode(.middle)
             Spacer()
             Button(action: record) {

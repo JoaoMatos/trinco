@@ -43,7 +43,7 @@ struct HyperKeyCard: View {
             ForEach(store.items) { item in
                 Button { store.open(item) } label: {
                     HStack(spacing: 8) {
-                        Image(nsImage: store.icon(of: item)).resizable().frame(width: 20, height: 20)
+                        ShortcutIcon(item: item, store: store, size: 20)
                         Text(store.name(of: item)).lineLimit(1).truncationMode(.middle)
                         Spacer()
                         if let key = item.key { KeyCap(key: key) }
