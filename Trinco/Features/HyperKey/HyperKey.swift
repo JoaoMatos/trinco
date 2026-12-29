@@ -1,6 +1,7 @@
 import AppKit
 import Carbon.HIToolbox
 import Observation
+import TrincoCore
 
 /// Turns the Hyper Key on and off, and keeps it healthy while the permission comes and goes.
 @MainActor @Observable
@@ -31,8 +32,9 @@ final class HyperKey {
         didSet { if pausesShortcuts != oldValue { configure() } }
     }
 
-    @ObservationIgnored private lazy var globalShortcuts = GlobalShortcuts { [shortcuts] in shortcuts.run(key: $0) }
+    @ObservationIgnored private lazy var globalShortcuts = GlobalShortcuts { [weak self] in self?.run($0, from: .hotkey) }
     @ObservationIgnored private var tap: KeyboardTap?
+    @ObservationIgnored private var presses = PressFilter()
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var ticks = 0
     @ObservationIgnored private var wasSecure = false
@@ -110,10 +112,19 @@ final class HyperKey {
         turnOn()
     }
 
+    private func run(_ key: Int64, from route: PressFilter.Route) {
+        guard presses.accepts(key, from: route, at: ProcessInfo.processInfo.systemUptime) else {
+            log.notice("shortcut: same press again (\(route.rawValue, privacy: .public)), ignored")
+            return
+        }
+        log.notice("shortcut from \(route.rawValue, privacy: .public)")
+        shortcuts.run(key: key)
+    }
+
     private func turnOn() {
         guard let tap = KeyboardTap.start(
             includesShift: includesShift, tapAction: tapAction, shortcutKeys: activeKeys,
-            onShortcut: { [weak shortcuts] in shortcuts?.run(key: $0) },
+            onShortcut: { [weak self] in self?.run($0, from: .tap) },
             // The hotkeys miss the release if secure input ends while Caps Lock is down.
             onHyperUp: { [weak self] in self?.globalShortcuts.endHold() }
         ) else {
