@@ -3,6 +3,7 @@ import SwiftUI
 struct HyperKeyCard: View {
     @Bindable var hyperKey: HyperKey
     let showSettings: (SettingsPane?) -> Void
+    @Environment(\.dismiss) private var dismiss
 
     private var store: ShortcutStore { hyperKey.shortcuts }
     /// Longer lists scroll, so the panel always fits on screen.
@@ -41,7 +42,7 @@ struct HyperKeyCard: View {
     private var rows: some View {
         VStack(spacing: 0) {
             ForEach(store.items) { item in
-                Button { store.open(item) } label: {
+                Button { dismiss(); store.open(item) } label: {
                     HStack(spacing: 8) {
                         ShortcutIcon(item: item, store: store, size: 20)
                         Text(store.name(of: item)).lineLimit(1).truncationMode(.middle)

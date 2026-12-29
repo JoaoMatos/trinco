@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Two half-width tiles in the panel, so the window can be opened without a shortcut.
 struct ProcessesTiles: View {
+    @Environment(\.dismiss) private var dismiss
+
     var body: some View {
         HStack(spacing: 8) {
             tile(.processes, color: .indigo)
@@ -10,7 +12,7 @@ struct ProcessesTiles: View {
     }
 
     private func tile(_ action: ShortcutAction, color: Color) -> some View {
-        Button(action: action.perform) {
+        Button { dismiss(); action.perform() } label: {
             HStack(spacing: 10) {
                 Image(systemName: action.symbol)
                     .font(.system(size: 15, weight: .semibold))

@@ -1,18 +1,21 @@
 import SwiftUI
 
 /// What opens from the menu bar: one card per feature.
+///
+/// Anything here that opens something else must call `dismiss` first. The panel does not always close by itself.
 struct PanelView: View {
     let hyperKey: HyperKey
     let keepAwake: KeepAwake
     let showSettings: (SettingsPane?) -> Void
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         VStack(spacing: 8) {
-            HyperKeyCard(hyperKey: hyperKey, showSettings: showSettings)
+            HyperKeyCard(hyperKey: hyperKey, showSettings: { dismiss(); showSettings($0) })
             KeepAwakeCard(keepAwake: keepAwake)
             ProcessesTiles()
             HStack {
-                Button("Settings…") { showSettings(nil) }
+                Button("Settings…") { dismiss(); showSettings(nil) }
                     .keyboardShortcut(",")
                 Spacer()
                 Button("Quit") { NSApp.terminate(nil) }
