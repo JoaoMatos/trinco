@@ -6,8 +6,9 @@ struct TrincoApp: App {
 
     var body: some Scene {
         MenuBarExtra("Trinco", systemImage: delegate.symbol) {
-            MenuView(hyperKey: delegate.hyperKey, keepAwake: .shared, showSettings: delegate.settings.show)
+            PanelView(hyperKey: delegate.hyperKey, keepAwake: .shared, showSettings: delegate.settings.show)
         }
+        .menuBarExtraStyle(.window)
     }
 }
 
@@ -37,7 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         hyperKey.start()
         // Without this, a first launch would show nothing but a small icon.
-        if hyperKey.status == .needsPermission { settings.show() }
+        if hyperKey.status == .needsPermission { settings.show(.general) }
     }
 
     /// Opening Trinco again is the way in when its menu bar icon is hidden.

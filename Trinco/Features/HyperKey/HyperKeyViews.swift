@@ -1,24 +1,88 @@
 import SwiftUI
 
-struct HyperKeyMenu: View {
-    let hyperKey: HyperKey
-    let showSettings: () -> Void
+struct HyperKeyCard: View {
+    @Bindable var hyperKey: HyperKey
+    let showSettings: (SettingsPane?) -> Void
+
+    private var store: ShortcutStore { hyperKey.shortcuts }
+    /// Longer lists scroll, so the panel always fits on screen.
+    private static let visibleRows = 8
 
     var body: some View {
-        // The checkmark means "working now", not just "wanted".
-        Toggle(isOn: Binding(get: { hyperKey.status == .active }, set: { set($0) })) {
-            Text("Hyper Key")
-            switch hyperKey.status {
-            case .needsPermission: Text("Needs permission")
-            case .failed: Text("Not working")
-            case .active, .off: EmptyView()
+        FeatureCard(
+            title: "Hyper Key", status: status, symbol: "capslock.fill", color: .accentColor,
+            isLit: hyperKey.status == .active, isOn: $hyperKey.isEnabled
+        ) {
+            if hyperKey.status == .needsPermission {
+                Button("Give Permission…") { showSettings(.general) }
+                    .buttonStyle(.borderedProminent)
+                    .frame(maxWidth: .infinity)
+            }
+            VStack(spacing: 0) {
+                if store.items.count > Self.visibleRows {
+                    ScrollView { rows }.frame(height: CGFloat(Self.visibleRows) * 30)
+                } else {
+                    rows
+                }
+                Button { showSettings(.shortcuts) } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "plus").frame(width: 20)
+                        Text("Add Shortcut…")
+                    }
+                    .foregroundStyle(.secondary)
+                }
+            }
+            .buttonStyle(CardRowStyle())
+            .padding(.horizontal, -4)
+            .padding(.bottom, -4)
+        }
+    }
+
+    private var rows: some View {
+        VStack(spacing: 0) {
+            ForEach(store.items) { item in
+                Button { store.open(item) } label: {
+                    HStack(spacing: 8) {
+                        Image(nsImage: store.icon(of: item)).resizable().frame(width: 20, height: 20)
+                        Text(store.name(of: item)).lineLimit(1).truncationMode(.middle)
+                        Spacer()
+                        if let key = item.key { KeyCap(key: key) }
+                    }
+                }
             }
         }
     }
 
-    private func set(_ isOn: Bool) {
-        hyperKey.isEnabled = isOn
-        if isOn && hyperKey.status != .active { showSettings() }
+    private var status: Text {
+        switch hyperKey.status {
+        case .active: Text("Caps Lock is \(hyperKey.includesShift ? "⌃⌥⇧⌘" : "⌃⌥⌘")")
+        case .off: Text("Off")
+        case .needsPermission: Text("Needs permission")
+        case .failed: Text("Not working")
+        }
+    }
+}
+
+/// A shortcut drawn as two keys.
+private struct KeyCap: View {
+    let key: Int64
+
+    var body: some View {
+        HStack(spacing: 3) {
+            cap("⇪")
+            cap(KeyName.of(key))
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func cap(_ text: String) -> some View {
+        Text(verbatim: text)
+            .font(.system(size: 11, weight: .medium))
+            .foregroundStyle(.secondary)
+            .frame(minWidth: 12)
+            .padding(.horizontal, 4)
+            .frame(height: 20)
+            .background(.fill.tertiary, in: .rect(cornerRadius: 5, style: .continuous))
     }
 }
 

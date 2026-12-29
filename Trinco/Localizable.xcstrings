@@ -282,26 +282,6 @@
         }
       }
     },
-    "Trinco Settings": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Definições do Trinco"
-          }
-        }
-      }
-    },
-    "Quit Trinco": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sair do Trinco"
-          }
-        }
-      }
-    },
     "Trinco": {
       "localizations": {
         "pt-PT": {
@@ -348,6 +328,186 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deixa o Mac voltar a adormecer normalmente."
+          }
+        }
+      }
+    },
+    "No Shortcuts": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem atalhos"
+          }
+        }
+      }
+    },
+    "Add an app, then choose the key that opens it together with Caps Lock.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adiciona uma app e escolhe a tecla que a abre com o Caps Lock."
+          }
+        }
+      }
+    },
+    "Hold Caps Lock and press a key to open": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caps Lock + tecla para abrir"
+          }
+        }
+      }
+    },
+    "That key already opens %@.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essa tecla já abre %@."
+          }
+        }
+      }
+    },
+    "Shortcuts work when Hyper Key is on.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os atalhos funcionam com a Hyper Key ligada."
+          }
+        }
+      }
+    },
+    "Add File or Folder…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar ficheiro ou pasta…"
+          }
+        }
+      }
+    },
+    "Add App…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar app…"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar"
+          }
+        }
+      }
+    },
+    "Press a key…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carrega numa tecla…"
+          }
+        }
+      }
+    },
+    "Choose Key": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher tecla"
+          }
+        }
+      }
+    },
+    "Change the key": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mudar a tecla"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover"
+          }
+        }
+      }
+    },
+    "Add Shortcut…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar atalho…"
+          }
+        }
+      }
+    },
+    "Caps Lock is %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caps Lock é %@"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligado"
+          }
+        }
+      }
+    },
+    "Until you turn it off": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Até desligares"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sair"
+          }
+        }
+      }
+    },
+    "Shortcuts": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atalhos"
           }
         }
       }

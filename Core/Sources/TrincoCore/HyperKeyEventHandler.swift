@@ -10,9 +10,14 @@ public struct HyperKeyEventHandler: Sendable {
         case deliver
         case swallow
         case swallowAndTap
+        case runShortcut(code: Int64)
     }
 
     public var includesShift: Bool
+    public var shortcutKeys: Set<Int64> {
+        get { machine.shortcutKeys }
+        set { machine.shortcutKeys = newValue }
+    }
     private var machine = HyperKeyMachine()
 
     public init(includesShift: Bool = true) {
@@ -31,6 +36,8 @@ public struct HyperKeyEventHandler: Sendable {
             return .swallow
         case .swallowAndTap:
             return .swallowAndTap
+        case let .runShortcut(code):
+            return .runShortcut(code: code)
         }
     }
 

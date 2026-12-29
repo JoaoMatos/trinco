@@ -15,11 +15,15 @@ final class KeyboardTap: @unchecked Sendable {
     private var handler: HyperKeyEventHandler
     private var tapAction: TapAction
 
+    private let onShortcut: @MainActor @Sendable (Int64) -> Void
     private let port: CFMachPort
     private let runLoop: CFRunLoop
 
     /// Returns nil when macOS refuses, normally because the permission is missing.
-    static func start(includesShift: Bool, tapAction: TapAction) -> KeyboardTap? {
+    static func start(
+        includesShift: Bool, tapAction: TapAction, shortcutKeys: Set<Int64>,
+        onShortcut: @escaping @MainActor @Sendable (Int64) -> Void
+    ) -> KeyboardTap? {
         let events: [CGEventType] = [.keyDown, .keyUp, .flagsChanged]
         let mask = events.reduce(CGEventMask(0)) { $0 | (1 << $1.rawValue) }
         let box = Box()
@@ -53,22 +57,28 @@ final class KeyboardTap: @unchecked Sendable {
         thread.qualityOfService = .userInteractive
         thread.start()
         ready.wait()
-        let tap = KeyboardTap(port: port, runLoop: loop!, includesShift: includesShift, tapAction: tapAction)
+        let tap = KeyboardTap(port: port, runLoop: loop!, tapAction: tapAction, onShortcut: onShortcut)
+        tap.configure(includesShift: includesShift, tapAction: tapAction, shortcutKeys: shortcutKeys)
         box.tap = tap
         go.signal()
         return tap
     }
 
-    private init(port: CFMachPort, runLoop: CFRunLoop, includesShift: Bool, tapAction: TapAction) {
+    private init(
+        port: CFMachPort, runLoop: CFRunLoop, tapAction: TapAction,
+        onShortcut: @escaping @MainActor @Sendable (Int64) -> Void
+    ) {
         self.port = port
         self.runLoop = runLoop
-        self.handler = HyperKeyEventHandler(includesShift: includesShift)
+        self.handler = HyperKeyEventHandler()
         self.tapAction = tapAction
+        self.onShortcut = onShortcut
     }
 
-    func configure(includesShift: Bool, tapAction: TapAction) {
+    func configure(includesShift: Bool, tapAction: TapAction, shortcutKeys: Set<Int64>) {
         lock.withLock {
             handler.includesShift = includesShift
+            handler.shortcutKeys = shortcutKeys
             self.tapAction = tapAction
         }
     }
@@ -103,6 +113,9 @@ final class KeyboardTap: @unchecked Sendable {
             return nil
         case .swallowAndTap:
             perform(action, proxy)
+            return nil
+        case let .runShortcut(code):
+            DispatchQueue.main.async { [onShortcut] in onShortcut(code) }
             return nil
         }
     }

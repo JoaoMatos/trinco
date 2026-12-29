@@ -3,6 +3,7 @@
 A small macOS menu bar app that does a few things well. *Trinco* is Portuguese for a door latch.
 
 - **Hyper Key**: hold Caps Lock for ⌃⌥⇧⌘, tap it for Escape.
+- **Shortcuts**: hold Caps Lock and press a key to open an app, a file or a folder.
 - **Keep Awake**: stop the Mac from sleeping when idle, for a set time or until you turn it off. Also available as a Spotlight action.
 
 No dependencies, no network code, no telemetry. The code that handles keystrokes is in
@@ -21,7 +22,7 @@ scripts/build.sh           # creates build/Trinco.app
 ```
 
 Move `Trinco.app` to Applications, open it, and choose **Give Permission…** in the window that appears.
-To see that window again, choose **Settings…** in the menu or open Trinco a second time.
+To see that window again, choose **Settings…** in the menu bar panel or open Trinco a second time.
 
 The first script is optional. Without it, macOS treats every build as a new app and you have to give the permission again.
 
@@ -33,6 +34,7 @@ permission used by apps that control the whole Mac. Trinco uses it only for the 
 
 ## Good to know
 
+- A key used by a Trinco shortcut never reaches other apps while Caps Lock is held. All other keys do, with ⌃⌥⇧⌘.
 - Hyper Key does not work in password fields. macOS hides the keyboard from other apps there.
 - Turn off the Hyper Key in Raycast, Karabiner or similar apps first. Only one can own Caps Lock.
 - Turn off Hyper Key or quit Trinco before removing its permission in System Settings.
@@ -47,12 +49,12 @@ permission used by apps that control the whole Mac. Trinco uses it only for the 
 
 ## Adding a feature
 
-Each feature is a folder in `Trinco/Features` with its own model and two small views: menu items for
-`MenuView.swift` and, if it needs them, options for `SettingsView.swift`. Spotlight actions go in `TrincoShortcuts.swift`.
+Each feature is a folder in `Trinco/Features` with its own model and two small views: a `FeatureCard` for
+`PanelView.swift` and, if it needs them, options for `SettingsView.swift`. Spotlight actions go in `TrincoShortcuts.swift`.
 Features must not use the keyboard code in `HyperKey`, and ask for a permission only when turned on.
 
-The interface follows Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar#Menu-bar-extras):
-a real menu rather than a custom panel, a standard settings window, and only system controls, fonts and colours.
+The panel follows the style of Control Center, and settings use a standard Mac settings window.
+Use system controls, fonts, colours and symbols, so Trinco changes with macOS.
 
 Interface text is in English in the code and translated in `Localizable.xcstrings`.
 

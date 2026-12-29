@@ -21,6 +21,8 @@ final class HyperKey {
         didSet { save(includesShift, "hyperKey.includesShift"); configure() }
     }
 
+    let shortcuts: ShortcutStore
+
     @ObservationIgnored private var tap: KeyboardTap?
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private let keyboards = KeyboardWatcher()
@@ -29,6 +31,8 @@ final class HyperKey {
         isEnabled = defaults.object(forKey: "hyperKey.enabled") as? Bool ?? true
         includesShift = defaults.object(forKey: "hyperKey.includesShift") as? Bool ?? true
         tapAction = defaults.string(forKey: "hyperKey.tapAction").flatMap(TapAction.init) ?? .escape
+        shortcuts = ShortcutStore(defaults: defaults)
+        shortcuts.onChange = { [weak self] in self?.configure() }
     }
 
     func start() {
@@ -82,7 +86,10 @@ final class HyperKey {
     }
 
     private func turnOn() {
-        guard let tap = KeyboardTap.start(includesShift: includesShift, tapAction: tapAction) else {
+        guard let tap = KeyboardTap.start(
+            includesShift: includesShift, tapAction: tapAction, shortcutKeys: shortcuts.keys,
+            onShortcut: { [weak shortcuts] in shortcuts?.run(key: $0) }
+        ) else {
             setStatus(.failed)
             return
         }
@@ -110,7 +117,7 @@ final class HyperKey {
     }
 
     private func configure() {
-        tap?.configure(includesShift: includesShift, tapAction: tapAction)
+        tap?.configure(includesShift: includesShift, tapAction: tapAction, shortcutKeys: shortcuts.keys)
     }
 
     private func setStatus(_ new: Status) {

@@ -1,58 +1,58 @@
 import SwiftUI
 
-/// A standard settings window that can also be opened from outside SwiftUI, for example when
-/// someone opens Trinco again after hiding its menu bar icon.
+enum SettingsPane: Int {
+    case shortcuts, general
+}
+
+/// A standard Mac settings window: one toolbar button per pane, and the title follows the pane.
+/// It can also be opened from outside SwiftUI, for example when someone opens Trinco again after
+/// hiding its menu bar icon.
 @MainActor
 final class SettingsWindow {
+    // Fixed on purpose. Sizing a window to SwiftUI content can loop forever on Retina displays,
+    // where heights may end in half a point, and AppKit then stops the app. Long panes scroll.
+    private static let size = NSSize(width: 480, height: 460)
+
     private let hyperKey: HyperKey
     private let keepAwake: KeepAwake
     private var window: NSWindow?
+    private let tabs = NSTabViewController()
 
     init(hyperKey: HyperKey, keepAwake: KeepAwake) {
         self.hyperKey = hyperKey
         self.keepAwake = keepAwake
     }
 
-    func show() {
+    func show(_ pane: SettingsPane? = nil) {
         let window = window ?? makeWindow()
         self.window = window
+        if let pane { tabs.selectedTabViewItemIndex = pane.rawValue }
         window.makeKeyAndOrderFront(nil)
         // Menu bar apps are never in front, so the window would open behind others.
         NSApp.activate()
     }
 
     private func makeWindow() -> NSWindow {
-        let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: SettingsView.width, height: 400),
-            styleMask: [.titled, .closable], backing: .buffered, defer: true
-        )
-        window.title = String(localized: "Trinco Settings")
+        tabs.tabStyle = .toolbar
+        tabs.addTabViewItem(item(String(localized: "Shortcuts"), "command", ShortcutsPane(hyperKey: hyperKey)))
+        tabs.addTabViewItem(item(String(localized: "General"), "gearshape", GeneralPane(hyperKey: hyperKey, keepAwake: keepAwake)))
+        let window = NSWindow(contentViewController: tabs)
+        window.styleMask = [.titled, .closable]
+        window.toolbarStyle = .preference
         window.isReleasedWhenClosed = false
-
-        let view = SettingsView(hyperKey: hyperKey, keepAwake: keepAwake) { [weak self] height in
-            self?.fit(height)
-        }
-        let host = NSHostingView(rootView: view)
-        // Automatic sizing can loop forever on Retina displays, where heights may end in half a
-        // point, and AppKit then stops the app. `fit` sets whole-point sizes instead.
-        host.sizingOptions = []
-        window.contentView = host
-        window.setContentSize(NSSize(width: SettingsView.width, height: host.fittingSize.height.rounded(.up)))
+        window.setContentSize(Self.size)
         window.center()
         return window
     }
 
-    private func fit(_ height: CGFloat) {
-        // Wait for the current layout pass to end before starting another.
-        DispatchQueue.main.async { [self] in
-            guard let window, height > 0 else { return }
-            let target = window.frameRect(forContentRect: NSRect(x: 0, y: 0, width: SettingsView.width, height: height.rounded(.up)))
-            guard abs(target.height - window.frame.height) >= 1 else { return }
-            // Keep the title bar where it is, as System Settings does.
-            var frame = window.frame
-            frame.origin.y += frame.height - target.height
-            frame.size = target.size
-            window.setFrame(frame, display: true)
-        }
+    private func item(_ title: String, _ symbol: String, _ view: some View) -> NSTabViewItem {
+        let controller = NSHostingController(rootView: view.frame(width: Self.size.width, height: Self.size.height))
+        controller.sizingOptions = []
+        controller.preferredContentSize = Self.size
+        controller.title = title
+        let item = NSTabViewItem(viewController: controller)
+        item.label = title
+        item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: title)
+        return item
     }
 }
