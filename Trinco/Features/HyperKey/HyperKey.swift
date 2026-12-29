@@ -35,6 +35,7 @@ final class HyperKey {
     @ObservationIgnored private var tap: KeyboardTap?
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var ticks = 0
+    @ObservationIgnored private var wasSecure = false
     @ObservationIgnored private let keyboards = KeyboardWatcher()
 
     init(defaults: UserDefaults = .standard) {
@@ -89,8 +90,13 @@ final class HyperKey {
             return
         }
         if let tap {
-            // Password fields hide key-ups from us; without this Hyper could stay "held".
-            if IsSecureEventInputEnabled() { tap.reset() }
+            // Password fields hide key-ups from us, so Hyper could stay "held" after one. Reset once, when
+            // the field is left. Some apps keep this on for hours, and resetting all that time would drop
+            // a Hyper key that really is held.
+            let isSecure = IsSecureEventInputEnabled()
+            if wasSecure != isSecure { log.notice("secure input \(isSecure ? "on" : "off", privacy: .public)") }
+            if wasSecure && !isSecure { tap.reset(reason: "secure input ended") }
+            wasSecure = isSecure
             // Looking at every keyboard costs a few milliseconds, so not on every tick.
             ticks += 1
             if ticks.isMultiple(of: 3) { remap() }
@@ -117,7 +123,10 @@ final class HyperKey {
         switch KeyRemapper.apply() {
         case let .applied(changed):
             // Caps Lock may have been left on while it still worked normally.
-            if changed { CapsLock.turnOff() }
+            if changed {
+                log.notice("mapping written to a keyboard")
+                CapsLock.turnOff()
+            }
             setStatus(.active)
         case let .refused(keyboard):
             setStatus(.refused(keyboard: keyboard))
@@ -133,7 +142,7 @@ final class HyperKey {
 
     private func reapply() {
         guard let tap else { return }
-        tap.reset()
+        tap.reset(reason: "wake or new device")
         remap()
     }
 
@@ -147,7 +156,9 @@ final class HyperKey {
     }
 
     private func setStatus(_ new: Status) {
-        if status != new { status = new }
+        guard status != new else { return }
+        status = new
+        log.notice("status: \(String(describing: new), privacy: .public)")
     }
 
     private func save(_ value: Any, _ key: String) {

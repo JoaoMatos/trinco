@@ -65,6 +65,17 @@ import Testing
         #expect(machine.handle(.keyUp(code: 1), at: 1.1) == .pass)
     }
 
+    @Test mutating func shortcutRunsAgainWhileHyperStaysHeld() {
+        machine.shortcutKeys = [1]
+        _ = machine.handle(.hyperDown, at: 0)
+        for press in 1...5 {
+            let time = Double(press)
+            #expect(machine.handle(.keyDown(code: 1, isRepeat: false), at: time) == .runShortcut(code: 1))
+            #expect(machine.handle(.keyUp(code: 1), at: time + 0.1) == .swallow)
+        }
+        #expect(machine.handle(.hyperUp, at: 9) == .swallow)
+    }
+
     @Test mutating func otherKeysStillGetModifiersWhenShortcutsExist() {
         machine.shortcutKeys = [1]
         _ = machine.handle(.hyperDown, at: 0)

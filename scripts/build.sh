@@ -6,7 +6,8 @@ signing="$HOME/.config/trinco-signing"
 
 swift test --quiet --package-path Core
 xcodebuild -quiet -project Trinco.xcodeproj -scheme Trinco -configuration Release \
-  -derivedDataPath build/DerivedData -destination 'generic/platform=macOS' build
+  -derivedDataPath build/DerivedData -destination 'generic/platform=macOS' \
+  CURRENT_PROJECT_VERSION="$(git rev-list --count HEAD 2>/dev/null || echo 1)" build
 
 rm -rf build/Trinco.app build/Trinco.zip
 ditto build/DerivedData/Build/Products/Release/Trinco.app build/Trinco.app

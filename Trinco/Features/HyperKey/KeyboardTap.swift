@@ -84,8 +84,9 @@ final class KeyboardTap: @unchecked Sendable {
     }
 
     /// Forgets held keys, for when a key-up may have been missed.
-    func reset() {
+    func reset(reason: StaticString) {
         lock.withLock { handler.reset() }
+        log.notice("held keys forgotten: \(reason, privacy: .public)")
     }
 
     func stop() {
@@ -97,7 +98,7 @@ final class KeyboardTap: @unchecked Sendable {
     private func process(_ proxy: CGEventTapProxy, _ type: CGEventType, _ event: CGEvent) -> Unmanaged<CGEvent>? {
         let original = Unmanaged.passUnretained(event)
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
-            reset()
+            reset(reason: type == .tapDisabledByTimeout ? "tap timed out" : "tap disabled by macOS")
             // Turning the tap back on without permission can freeze the keyboard.
             if AXIsProcessTrusted() { CGEvent.tapEnable(tap: port, enable: true) }
             return original
@@ -105,6 +106,10 @@ final class KeyboardTap: @unchecked Sendable {
 
         let (result, action) = lock.withLock {
             (handler.handle(type, event, at: ProcessInfo.processInfo.systemUptime), tapAction)
+        }
+        if event.getIntegerValueField(.keyboardEventKeycode) == HyperKeyEventHandler.hyperKeyCode,
+           event.getIntegerValueField(.keyboardEventAutorepeat) == 0 {
+            log.notice("Caps Lock \(type == .keyDown ? "down" : "up", privacy: .public)")
         }
         switch result {
         case .deliver:

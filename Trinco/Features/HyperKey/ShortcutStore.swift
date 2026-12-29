@@ -20,6 +20,7 @@ final class ShortcutStore {
     }
     @ObservationIgnored var onChange: (() -> Void)?
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private var last: (id: Shortcut.ID, shown: Bool, at: Date)?
     private static let defaultsKey = "hyperKey.shortcuts"
 
     init(defaults: UserDefaults) {
@@ -54,12 +55,24 @@ final class ShortcutStore {
     /// Opens the item, or hides its app when that app is already in front, so one key goes back and forth.
     func run(key: Int64) {
         guard let item = items.first(where: { $0.key == key }) else { return }
-        if let app = NSWorkspace.shared.frontmostApplication, let bundleID = item.bundleID,
-           app.bundleIdentifier == bundleID, Self.hasVisibleWindow(app) {
+        let app = item.bundleID.flatMap { NSRunningApplication.runningApplications(withBundleIdentifier: $0).first }
+        if let app, isShowing(app, item) {
+            log.notice("shortcut: hide")
+            last = (item.id, false, .now)
             app.hide()
         } else {
+            log.notice("shortcut: open")
+            last = (item.id, true, .now)
             open(item)
         }
+    }
+
+    /// Apps take a moment to appear and hide, and until then macOS still reports the old state. For
+    /// quick presses in a row, trust what the previous press asked for.
+    private func isShowing(_ app: NSRunningApplication, _ item: Shortcut) -> Bool {
+        if let last, last.id == item.id, Date.now.timeIntervalSince(last.at) < 0.7 { return last.shown }
+        return NSWorkspace.shared.frontmostApplication?.processIdentifier == app.processIdentifier
+            && Self.hasVisibleWindow(app)
     }
 
     /// An app can be in front with every window closed or minimised. Opening it again then brings a
