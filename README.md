@@ -2,6 +2,8 @@
 
 A small macOS menu bar app that does a few things well. *Trinco* is Portuguese for a door latch.
 
+![The Trinco panel with shortcuts, Keep Awake and tools, next to Clipboard History](docs/panel-and-clipboard.jpg)
+
 - **Hyper Key**: hold Caps Lock for ⌃⌥⇧⌘. Tapping it alone does nothing, or can send Escape or switch Caps Lock.
 - **Shortcuts**: hold Caps Lock and press a key you choose to:
   - open an app, a file or a folder. If the app is already in front, the same key hides it.
@@ -15,6 +17,8 @@ A small macOS menu bar app that does a few things well. *Trinco* is Portuguese f
 - **Keep Awake**: stop the Mac from sleeping when idle, for a set time or until you turn it off. Also available as a Spotlight action.
 
 Every tool opens from the menu bar panel, from Spotlight, or with a shortcut you choose.
+
+<img src="docs/ports.jpg" width="600" alt="The Ports window, listing which process uses each port and the folder it runs in">
 
 No dependencies, no network code, no telemetry. The code that handles keystrokes is in
 [`KeyboardTap.swift`](Trinco/Features/HyperKey/KeyboardTap.swift) and [`Core`](Core/Sources/TrincoCore).
