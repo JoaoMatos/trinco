@@ -6,6 +6,8 @@ A small macOS menu bar app that does a few things well. *Trinco* is Portuguese f
 - **Shortcuts**: hold Caps Lock and press a key you choose to:
   - open an app, a file or a folder. If the app is already in front, the same key hides it.
   - make the window in front full screen, or fill the screen with it. Press again to undo.
+  - find a process by name, folder or port (`3000`, or `:3000` for ports only) and quit it with Return, or force it
+    to quit with ⌥Return.
 - **Keep Awake**: stop the Mac from sleeping when idle, for a set time or until you turn it off. Also available as a Spotlight action.
 
 No dependencies, no network code, no telemetry. The code that handles keystrokes is in
@@ -60,6 +62,8 @@ Then remove it from the permission's list in System Settings.
   uses a second route for its own shortcuts, but Caps Lock cannot act as ⌃⌥⇧⌘ for other apps.
 - For halves, quarters and other window positions, see **Window › Move & Resize** in any app. macOS has shortcuts for them.
 - Trinco checks every few seconds that each keyboard still has its mapping, and restores it if another app cleared it.
+- The process list shows only your own processes. Those of the system need an administrator to quit, so they are left out.
+  Quitting an app from the list lets it ask about unsaved changes. Forcing it does not.
 - Closing the lid still puts a laptop to sleep.
 - Turn off Hyper Key or quit Trinco before removing its permission in System Settings.
 
@@ -96,7 +100,7 @@ every build as a new app and you have to give the permission again.
 
 Each feature is a folder in `Trinco/Features` with its own model and views: a `FeatureCard` for `PanelView.swift` and,
 if it needs them, options for `SettingsView.swift`. Spotlight actions go in `TrincoShortcuts.swift`.
-To let a key do something new to a window, add a case to `WindowAction.swift`.
+To let a key do something new, add a case to `ShortcutAction.swift`.
 Features must not use the keyboard code in `HyperKey`, and ask for a permission only when turned on.
 
 The panel follows the style of Control Center, and settings use a standard Mac settings window.

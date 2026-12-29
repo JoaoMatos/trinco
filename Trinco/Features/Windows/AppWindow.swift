@@ -1,52 +1,24 @@
 import AppKit
 import ApplicationServices
 
-/// Something a shortcut can do to the window in front. macOS covers the rest in Window › Move & Resize.
-enum WindowAction: String, Codable, CaseIterable, Identifiable {
-    case fullScreen, fill
-
-    var id: Self { self }
-
-    var name: String {
-        switch self {
-        case .fullScreen: String(localized: "Full Screen")
-        case .fill: String(localized: "Fill Screen")
-        }
-    }
-
-    var symbol: String {
-        switch self {
-        case .fullScreen: "arrow.up.left.and.arrow.down.right"
-        case .fill: "macwindow"
-        }
-    }
-
-    /// Acts on the app in front. Doing it a second time undoes it.
-    @MainActor func perform() {
-        var app = NSWorkspace.shared.frontmostApplication
-        // When chosen in Trinco's own panel, the app that was in use still owns the menu bar.
-        if app == .current { app = NSWorkspace.shared.menuBarOwningApplication }
-        guard let app, let window = AppWindow(focusedIn: app.processIdentifier), perform(on: window) else {
-            log.notice("window: \(rawValue, privacy: .public) did not work")
-            NSSound.beep()
-            return
-        }
-    }
-
-    @MainActor func perform(on window: AppWindow) -> Bool {
-        switch self {
-        case .fullScreen: window.toggleFullScreen()
-        case .fill: window.toggleFill()
-        }
-    }
-}
-
 /// A window of another app, changed through the accessibility interface. Its contents are never read.
 @MainActor
 struct AppWindow {
     private let element: AXUIElement
     /// The window filled last and where it was before, to put it back.
     private static var filled: (window: AXUIElement, previous: CGRect)?
+
+    /// Changes the window in front, or plays the alert sound when that window cannot do it.
+    static func changeFront(_ change: (AppWindow) -> Bool) {
+        var app = NSWorkspace.shared.frontmostApplication
+        // When chosen in Trinco's own panel, the app that was in use still owns the menu bar.
+        if app == .current { app = NSWorkspace.shared.menuBarOwningApplication }
+        guard let app, let window = AppWindow(focusedIn: app.processIdentifier), change(window) else {
+            log.notice("window: could not be changed")
+            NSSound.beep()
+            return
+        }
+    }
 
     init?(focusedIn pid: pid_t) {
         let app = AXUIElementCreateApplication(pid)

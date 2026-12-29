@@ -42,11 +42,8 @@ struct ShortcutsPane: View {
                     Spacer()
                     Menu("Add Other") {
                         Button("File or Folder…") { choose(apps: false) }
-                        Section("Window in front") {
-                            ForEach(WindowAction.allCases) { action in
-                                Button(action.name, systemImage: action.symbol) { chooseKey(for: store.add(action)) }
-                            }
-                        }
+                        Section("Window in front") { actions(ShortcutAction.forWindows) }
+                        Section("Find and quit") { actions(ShortcutAction.tools) }
                     }
                     .fixedSize()
                     Button("Add App…") { choose(apps: true) }
@@ -58,6 +55,12 @@ struct ShortcutsPane: View {
         .background(KeyRecorder(isActive: recording != nil, onKey: recorded))
         .onChange(of: recording) { hyperKey.pausesShortcuts = recording != nil }
         .onDisappear { recording = nil; hyperKey.pausesShortcuts = false }
+    }
+
+    private func actions(_ actions: [ShortcutAction]) -> some View {
+        ForEach(actions) { action in
+            Button(action.name, systemImage: action.symbol) { chooseKey(for: store.add(action)) }
+        }
     }
 
     private func recorded(_ key: Int64?) {

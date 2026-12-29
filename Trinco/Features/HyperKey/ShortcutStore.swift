@@ -2,12 +2,12 @@ import AppKit
 import Observation
 import SwiftUI
 
-/// What Hyper plus a key does: open an app, a file or a folder, or change the window in front.
+/// What Hyper plus a key does: open an app, a file or a folder, or one of Trinco's own actions.
 struct Shortcut: Codable, Identifiable, Equatable {
     var id = UUID()
-    /// What to open. Nil for window actions.
+    /// What to open. Nil for actions.
     var url: URL?
-    var action: WindowAction?
+    var action: ShortcutAction?
     /// Lets an app be found again after it moves.
     var bundleID: String?
     var key: Int64?
@@ -42,7 +42,7 @@ final class ShortcutStore {
         return new.id
     }
 
-    func add(_ action: WindowAction) -> Shortcut.ID {
+    func add(_ action: ShortcutAction) -> Shortcut.ID {
         if let existing = items.first(where: { $0.action == action }) { return existing.id }
         let new = Shortcut(action: action)
         items.append(new)

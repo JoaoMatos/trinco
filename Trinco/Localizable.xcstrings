@@ -581,6 +581,116 @@
           }
         }
       }
+    },
+    "Processes": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processos"
+          }
+        }
+      }
+    },
+    "Ports": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portas"
+          }
+        }
+      }
+    },
+    "Name or port": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome ou porta"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar"
+          }
+        }
+      }
+    },
+    "No Open Ports": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem portas abertas"
+          }
+        }
+      }
+    },
+    "macOS did not allow quitting %@.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS não deixou encerrar %@."
+          }
+        }
+      }
+    },
+    "Force Quit": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forçar encerramento"
+          }
+        }
+      }
+    },
+    "Quitting…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A encerrar…"
+          }
+        }
+      }
+    },
+    "Processor use": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uso do processador"
+          }
+        }
+      }
+    },
+    "Memory": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memória"
+          }
+        }
+      }
+    },
+    "Find and quit": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procurar e encerrar"
+          }
+        }
+      }
     }
   }
 }
