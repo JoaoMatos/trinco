@@ -6,6 +6,8 @@ struct HyperKeyCard: View {
     @Environment(\.dismiss) private var dismiss
 
     private var store: ShortcutStore { hyperKey.shortcuts }
+    /// Tools have a list of their own in the panel.
+    private var items: [Shortcut] { store.items.filter { !ShortcutAction.tools.map(Optional.some).contains($0.action) } }
     /// Longer lists scroll, so the panel always fits on screen.
     private static let visibleRows = 8
 
@@ -20,7 +22,7 @@ struct HyperKeyCard: View {
                     .frame(maxWidth: .infinity)
             }
             VStack(spacing: 0) {
-                if store.items.count > Self.visibleRows {
+                if items.count > Self.visibleRows {
                     ScrollView { rows }.frame(height: CGFloat(Self.visibleRows) * 30)
                 } else {
                     rows
@@ -41,7 +43,7 @@ struct HyperKeyCard: View {
 
     private var rows: some View {
         VStack(spacing: 0) {
-            ForEach(store.items) { item in
+            ForEach(items) { item in
                 Button { dismiss(); store.open(item) } label: {
                     HStack(spacing: 8) {
                         ShortcutIcon(item: item, store: store, size: 20)
@@ -66,7 +68,7 @@ struct HyperKeyCard: View {
 }
 
 /// A shortcut drawn as two keys.
-private struct KeyCap: View {
+struct KeyCap: View {
     let key: Int64
 
     var body: some View {

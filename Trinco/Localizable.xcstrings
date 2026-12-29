@@ -332,16 +332,6 @@
         }
       }
     },
-    "No Shortcuts": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem atalhos"
-          }
-        }
-      }
-    },
     "Add an app, then choose the key that opens it together with Caps Lock.": {
       "localizations": {
         "pt-PT": {
@@ -552,26 +542,6 @@
         }
       }
     },
-    "Add Other": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicionar outro"
-          }
-        }
-      }
-    },
-    "File or Folder…": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ficheiro ou pasta…"
-          }
-        }
-      }
-    },
     "Window in front": {
       "localizations": {
         "pt-PT": {
@@ -682,26 +652,6 @@
         }
       }
     },
-    "Find and quit": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Procurar e encerrar"
-          }
-        }
-      }
-    },
-    "Find and quit by name or port": {
-      "localizations": {
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Procurar e encerrar por nome ou porta"
-          }
-        }
-      }
-    },
     "Show Processes": {
       "localizations": {
         "pt-PT": {
@@ -738,6 +688,536 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostra os processos com uma porta aberta, para os encerrar."
+          }
+        }
+      }
+    },
+    "Clipboard History": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histórico da área de transferência"
+          }
+        }
+      }
+    },
+    "Copy Text from Screen": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar texto do ecrã"
+          }
+        }
+      }
+    },
+    "Pick Color": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher cor"
+          }
+        }
+      }
+    },
+    "Tools": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ferramentas"
+          }
+        }
+      }
+    },
+    "Remove the key": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remover a tecla"
+          }
+        }
+      }
+    },
+    "Add File or Folder…": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar ficheiro ou pasta…"
+          }
+        }
+      }
+    },
+    "No text found": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum texto encontrado"
+          }
+        }
+      }
+    },
+    "Text copied": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto copiado"
+          }
+        }
+      }
+    },
+    "Could not read the screen": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler o ecrã"
+          }
+        }
+      }
+    },
+    "Trinco needs permission to see the screen": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Trinco precisa de permissão para ver o ecrã"
+          }
+        }
+      }
+    },
+    "Turn on Trinco under Screen & System Audio Recording, then quit Trinco and open it again. It only looks when you select something.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ativa o Trinco em Gravação do ecrã e do áudio do sistema, depois sai do Trinco e volta a abri-lo. Só vê o ecrã quando selecionas algo."
+          }
+        }
+      }
+    },
+    "Open System Settings": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Definições do Sistema"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "%@ copied": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ copiado"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiado"
+          }
+        }
+      }
+    },
+    "Copies the text in a part of the screen that you select.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia o texto da parte do ecrã que selecionares."
+          }
+        }
+      }
+    },
+    "Copies the code of a color anywhere on the screen.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia o código de uma cor em qualquer parte do ecrã."
+          }
+        }
+      }
+    },
+    "Find and paste things you copied before. They stay on this Mac for %lld days, and passwords copied from password apps are left out.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Find and paste things you copied before. They stay on this Mac for %lld day, and passwords copied from password apps are left out."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Find and paste things you copied before. They stay on this Mac for %lld days, and passwords copied from password apps are left out."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Procura e cola o que copiaste antes. Fica neste Mac durante %lld dia, e as palavras-passe copiadas de apps próprias não são guardadas."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Procura e cola o que copiaste antes. Fica neste Mac durante %lld dias, e as palavras-passe copiadas de apps próprias não são guardadas."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Turn On": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligar"
+          }
+        }
+      }
+    },
+    "Not Now": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora não"
+          }
+        }
+      }
+    },
+    "Search what you copied": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procurar no que copiaste"
+          }
+        }
+      }
+    },
+    "macOS is not letting Trinco see what you copy. Set Trinco to Allow under Paste from Other Apps.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS não deixa o Trinco ver o que copias. Escolhe Permitir para o Trinco em Colar de outras apps."
+          }
+        }
+      }
+    },
+    "Nothing Copied Yet": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda nada copiado"
+          }
+        }
+      }
+    },
+    "What you copy from now on appears here.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O que copiares a partir de agora aparece aqui."
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar"
+          }
+        }
+      }
+    },
+    "Copy": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar"
+          }
+        }
+      }
+    },
+    "Paste to %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colar em %@"
+          }
+        }
+      }
+    },
+    "Image": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagem"
+          }
+        }
+      }
+    },
+    "%lld files": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ficheiros"
+          }
+        }
+      }
+    },
+    "From %@": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %@"
+          }
+        }
+      }
+    },
+    "Only the start is shown": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só se mostra o início"
+          }
+        }
+      }
+    },
+    "%lld characters": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld character"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld characters"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld carácter"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld caracteres"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Remembers what you copy, only on this Mac.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda o que copias, só neste Mac."
+          }
+        }
+      }
+    },
+    "Turn off Clipboard History?": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligar o histórico da área de transferência?"
+          }
+        }
+      }
+    },
+    "Turn Off and Delete": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligar e apagar"
+          }
+        }
+      }
+    },
+    "This also deletes what it remembers.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isto também apaga o que está guardado."
+          }
+        }
+      }
+    },
+    "Keep for": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar durante"
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dia"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dias"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar"
+          }
+        }
+      }
+    },
+    "%lld items": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld itens"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Finds something you copied before, to paste it again.": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procura algo que copiaste antes, para voltar a colar."
           }
         }
       }

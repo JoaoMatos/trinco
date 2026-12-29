@@ -13,7 +13,7 @@ struct PanelView: View {
         VStack(spacing: 8) {
             HyperKeyCard(hyperKey: hyperKey, showSettings: { dismiss(); showSettings($0) })
             KeepAwakeCard(keepAwake: keepAwake)
-            ProcessesTiles()
+            ToolsCard(store: hyperKey.shortcuts)
             HStack {
                 Button("Settings…") { dismiss(); showSettings(nil) }
                     .keyboardShortcut(",")

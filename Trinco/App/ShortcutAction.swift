@@ -1,12 +1,13 @@
-import Foundation
+import SwiftUI
 
 /// What a shortcut can do besides opening something. The raw values are saved, so never change them.
 enum ShortcutAction: String, Codable, CaseIterable, Identifiable {
-    case fullScreen, fill, processes, ports
+    case fullScreen, fill, processes, ports, clipboard, copyText, pickColor
 
+    /// Always listed in the panel, with or without a shortcut.
+    static let tools: [Self] = [.clipboard, .copyText, .pickColor, .processes, .ports]
     /// macOS covers other window positions in Window › Move & Resize.
     static let forWindows: [Self] = [.fullScreen, .fill]
-    static let tools: [Self] = [.processes, .ports]
 
     var id: Self { self }
 
@@ -16,6 +17,9 @@ enum ShortcutAction: String, Codable, CaseIterable, Identifiable {
         case .fill: String(localized: "Fill Screen")
         case .processes: String(localized: "Processes")
         case .ports: String(localized: "Ports")
+        case .clipboard: String(localized: "Clipboard History")
+        case .copyText: String(localized: "Copy Text from Screen")
+        case .pickColor: String(localized: "Pick Color")
         }
     }
 
@@ -25,6 +29,20 @@ enum ShortcutAction: String, Codable, CaseIterable, Identifiable {
         case .fill: "macwindow"
         case .processes: "gauge.with.dots.needle.67percent"
         case .ports: "network"
+        case .clipboard: "list.clipboard"
+        case .copyText: "text.viewfinder"
+        case .pickColor: "eyedropper"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .fullScreen, .fill: .blue
+        case .processes: .indigo
+        case .ports: .teal
+        case .clipboard: .orange
+        case .copyText: .green
+        case .pickColor: .pink
         }
     }
 
@@ -34,6 +52,9 @@ enum ShortcutAction: String, Codable, CaseIterable, Identifiable {
         case .fill: AppWindow.changeFront { $0.toggleFill() }
         case .processes: ProcessesWindow.shared.toggle(.processes)
         case .ports: ProcessesWindow.shared.toggle(.ports)
+        case .clipboard: ClipboardWindow.shared.toggle()
+        case .copyText: ScreenText.copy()
+        case .pickColor: ColorPicker.pick()
         }
     }
 }

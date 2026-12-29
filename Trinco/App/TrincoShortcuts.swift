@@ -27,5 +27,23 @@ struct TrincoShortcuts: AppShortcutsProvider {
             shortTitle: "Ports",
             systemImageName: "network"
         )
+        AppShortcut(
+            intent: ShowClipboardIntent(),
+            phrases: ["Show clipboard history with \(.applicationName)"],
+            shortTitle: "Clipboard History",
+            systemImageName: "list.clipboard"
+        )
+        AppShortcut(
+            intent: CopyTextIntent(),
+            phrases: ["Copy text from the screen with \(.applicationName)"],
+            shortTitle: "Copy Text from Screen",
+            systemImageName: "text.viewfinder"
+        )
+        AppShortcut(
+            intent: PickColorIntent(),
+            phrases: ["Pick a color with \(.applicationName)"],
+            shortTitle: "Pick Color",
+            systemImageName: "eyedropper"
+        )
     }
 }

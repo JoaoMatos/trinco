@@ -42,19 +42,26 @@ final class ShortcutStore {
         return new.id
     }
 
-    func add(_ action: ShortcutAction) -> Shortcut.ID {
-        if let existing = items.first(where: { $0.action == action }) { return existing.id }
-        let new = Shortcut(action: action)
-        items.append(new)
-        return new.id
+    /// Apps, files and folders.
+    var opens: [Shortcut] { items.filter { $0.action == nil } }
+
+    func key(for action: ShortcutAction) -> Int64? { items.first { $0.action == action }?.key }
+
+    /// Actions are always listed, so they are only stored while they have a key.
+    func setKey(_ key: Int64?, for action: ShortcutAction) {
+        guard let key else {
+            items.removeAll { $0.action == action }
+            return
+        }
+        if let index = items.firstIndex(where: { $0.action == action }) {
+            items[index].key = key
+        } else {
+            items.append(Shortcut(action: action, key: key))
+        }
     }
 
     func remove(_ id: Shortcut.ID) {
         items.removeAll { $0.id == id }
-    }
-
-    func owner(of key: Int64, except id: Shortcut.ID) -> Shortcut? {
-        items.first { $0.key == key && $0.id != id }
     }
 
     func setKey(_ key: Int64?, for id: Shortcut.ID) {
@@ -136,15 +143,7 @@ struct ShortcutIcon: View {
     var body: some View {
         Group {
             if let action = item.action {
-                // App icons have an empty margin, so match the size they appear to have.
-                RoundedRectangle(cornerRadius: size * 0.2, style: .continuous)
-                    .fill(.blue.gradient)
-                    .overlay {
-                        Image(systemName: action.symbol)
-                            .font(.system(size: size * 0.4, weight: .semibold))
-                            .foregroundStyle(.white)
-                    }
-                    .padding(size * 0.09)
+                ActionIcon(action: action, size: size)
             } else {
                 Image(nsImage: store.icon(of: item)).resizable()
             }

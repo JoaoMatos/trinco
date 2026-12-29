@@ -8,6 +8,7 @@ struct GeneralPane: View {
     var body: some View {
         Form {
             HyperKeySettings(hyperKey: hyperKey)
+            ClipboardSettings(history: .shared)
             KeepAwakeSettings(keepAwake: keepAwake)
             Section("Trinco") {
                 OpenAtLoginToggle()

@@ -37,9 +37,6 @@ struct ProcessesView: View {
             Divider()
             footer
         }
-        .frame(width: ProcessesWindow.size.width, height: ProcessesWindow.size.height)
-        .glassEffect(.regular, in: .rect(cornerRadius: 26, style: .continuous))
-        .clipShape(.rect(cornerRadius: 26, style: .continuous))
         .onAppear { isSearching = true }
         .onChange(of: list.mode) { isSearching = true }
     }
@@ -79,21 +76,13 @@ struct ProcessesView: View {
                 Text("macOS did not allow quitting \(refused).").foregroundStyle(.red)
             }
             Spacer()
-            Button { list.quitSelected(force: true) } label: { hint("Force Quit", "⌥↩") }
-            Button { list.quitSelected(force: false) } label: { hint("Quit", "↩") }
+            FooterButton(title: Text("Force Quit"), keys: "⌥↩") { list.quitSelected(force: true) }
+            FooterButton(title: Text("Quit"), keys: "↩") { list.quitSelected(force: false) }
         }
         .font(.callout)
-        .buttonStyle(.accessoryBar)
         .disabled(list.selection == nil)
         .padding(.horizontal, 12)
         .frame(height: 40)
-    }
-
-    private func hint(_ title: LocalizedStringKey, _ keys: String) -> some View {
-        HStack(spacing: 6) {
-            Text(title)
-            Text(verbatim: keys).foregroundStyle(.secondary)
-        }
     }
 }
 

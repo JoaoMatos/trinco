@@ -41,6 +41,36 @@
           }
         }
       }
+    },
+    "Show clipboard history with ${applicationName}": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar o histórico de cópias com o ${applicationName}"
+          }
+        }
+      }
+    },
+    "Copy text from the screen with ${applicationName}": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar texto do ecrã com o ${applicationName}"
+          }
+        }
+      }
+    },
+    "Pick a color with ${applicationName}": {
+      "localizations": {
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher uma cor com o ${applicationName}"
+          }
+        }
+      }
     }
   }
 }

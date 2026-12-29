@@ -7,6 +7,11 @@ enum KeyName {
         special[Int(code)] ?? character(UInt16(code)) ?? "#\(code)"
     }
 
+    /// The key that types a letter: V is not in the same place on every layout.
+    static func code(for letter: String) -> Int64? {
+        (0..<Int64(kVK_ANSI_KeypadDecimal)).first { character(UInt16($0)) == letter }
+    }
+
     private static func character(_ code: UInt16) -> String? {
         guard let source = TISCopyCurrentASCIICapableKeyboardLayoutInputSource()?.takeRetainedValue(),
               let pointer = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData) else { return nil }

@@ -39,6 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
         log.notice("started, build \(build, privacy: .public)")
         hyperKey.start()
+        ClipboardHistory.shared.start()
         // Without this, a first launch would show nothing but a small icon.
         if hyperKey.status == .needsPermission { settings.show(.general) }
     }

@@ -6,10 +6,15 @@ A small macOS menu bar app that does a few things well. *Trinco* is Portuguese f
 - **Shortcuts**: hold Caps Lock and press a key you choose to:
   - open an app, a file or a folder. If the app is already in front, the same key hides it.
   - make the window in front full screen, or fill the screen with it. Press again to undo.
-  - open the processes or ports window.
+  - use any of the tools below.
+- **Clipboard History**: find something you copied before and paste it with Return. Off until you turn it on.
+- **Copy Text from Screen**: select a part of the screen, and the text in it is copied.
+- **Pick Color**: click anywhere to copy its color code, such as `#3A7BFF`.
 - **Processes and Ports**: find a process by name, folder or port (`3000`, or `:3000` for ports only) and quit it with
-  Return, or force it to quit with ⌥Return. Open it from the panel, with a shortcut, or from Spotlight.
+  Return, or force it to quit with ⌥Return.
 - **Keep Awake**: stop the Mac from sleeping when idle, for a set time or until you turn it off. Also available as a Spotlight action.
+
+Every tool opens from the menu bar panel, from Spotlight, or with a shortcut you choose.
 
 No dependencies, no network code, no telemetry. The code that handles keystrokes is in
 [`KeyboardTap.swift`](Trinco/Features/HyperKey/KeyboardTap.swift) and [`Core`](Core/Sources/TrincoCore).
@@ -36,7 +41,7 @@ downloaded with a browser, but not one installed this way. If you would rather n
 
 1. Turn off the Hyper Key in Raycast, Karabiner or similar apps. Only one can own Caps Lock.
 2. Choose **Give Permission…** in the window that opens, and turn on Trinco in System Settings.
-3. In **Settings › Shortcuts**, choose **Add App…** or **Add Other**, then press the key you want.
+3. In **Settings › Shortcuts**, choose **Add App…**, or **Choose Key** next to a tool, then press the key you want.
 
 To see that window again, choose **Settings…** in the menu bar panel or open Trinco a second time.
 
@@ -45,8 +50,20 @@ To see that window again, choose **Settings…** in the menu bar panel or open T
 Changing what a key does requires a setting in Privacy & Security that Apple keeps renaming: *Accessibility* in
 macOS 26, *Device Control and Data Access* in macOS 27.0 to 27.2, and *System & App Protection Override* from 27.3.
 macOS describes it in broad terms because it is the same permission used by apps that control the whole Mac.
-Trinco uses it for the keyboard, and to resize the window in front when you press a key you chose for that.
-It never reads what is in a window.
+Trinco uses it for the keyboard, to resize the window in front when you press a key you chose for that, and to paste
+from Clipboard History. It never reads what is in a window.
+
+Copy Text from Screen also needs *Screen & System Audio Recording*, and asks for it the first time you use it. macOS may
+ask you to confirm it again now and then. The other features work without it.
+
+### What it keeps
+
+- **Clipboard History** is off at first. When on, it keeps up to 300 things you copied for 1, 7 or 30 days, in
+  `~/Library/Application Support/io.github.joaomatos.trinco`. Only your user account can read the files, and they stay out
+  of Time Machine, but they are not encrypted by Trinco. Turning it off deletes them.
+- It leaves out what apps mark as private, and anything copied while a known password app is in front. A password copied
+  from somewhere else, such as a web page or a text file, is kept like any other text. Delete it with ⌘⌫.
+- **Copy Text from Screen** reads the text on your Mac and deletes the picture right after.
 
 ### Remove
 
@@ -62,6 +79,7 @@ Then remove it from the permission's list in System Settings.
 - Password fields and some terminals turn on *secure input*, which hides the keyboard from other apps. Trinco then
   uses a second route for its own shortcuts, but Caps Lock cannot act as ⌃⌥⇧⌘ for other apps.
 - For halves, quarters and other window positions, see **Window › Move & Resize** in any app. macOS has shortcuts for them.
+- Text copied from the screen is usually exact, but check code: `!`, `l`, `I`, `1` and `O`, `0` can be confused.
 - Trinco checks every few seconds that each keyboard still has its mapping, and restores it if another app cleared it.
 - The process list shows only your own processes. Those of the system need an administrator to quit, so they are left out.
   Quitting an app from the list lets it ask about unsaved changes. Forcing it does not.
@@ -101,7 +119,8 @@ every build as a new app and you have to give the permission again.
 
 Each feature is a folder in `Trinco/Features` with its own model and views: a `FeatureCard` for `PanelView.swift` and,
 if it needs them, options for `SettingsView.swift`. Spotlight actions go in `TrincoShortcuts.swift`.
-To let a key do something new, add a case to `ShortcutAction.swift`.
+A tool is a case in `ShortcutAction.swift`, which puts it in the panel and in Settings. If it needs a window, use
+`FloatingWindow.swift`. If it has none, confirm that it worked with `Toast.swift`.
 Features must not use the keyboard code in `HyperKey`, and ask for a permission only when turned on.
 
 The panel follows the style of Control Center, and settings use a standard Mac settings window.
